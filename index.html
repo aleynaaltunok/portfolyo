@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Aleyna Altunok · Mimar / BIM Uzmanı</title>
+  <meta name="description" content="Aleyna Altunok — mimar ve BIM uzmanı. Seçili projeler, deneyim ve sertifikalar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <!-- Bu sayfanın içeriği js/icerik.js dosyasından gelir. Metinleri orada değiştir. -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#top" id="logo"><span>.</span></a>
+      <nav>
+        <a href="#projeler">Projeler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#sertifikalar">Sertifikalar</a>
+        <a href="#iletisim">İletişim</a>
+        <a class="pdf-btn" id="pdfBtn" href="portfolyo.pdf">PDF</a>
+        <button class="theme" id="themeBtn" type="button">Tema</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="status"><i></i><span id="h-durum"></span></span>
+        <h1 data-ad></h1>
+        <p class="title" id="h-unvan"></p>
+        <p class="lead" id="h-giris"></p>
+        <div class="cta">
+          <a class="btn primary" href="#projeler">Projeleri gör</a>
+          <a class="btn" href="#iletisim">İletişime geç</a>
+        </div>
+      </div>
+      <div class="portrait"><img id="h-foto" src="" alt="" width="292" height="476"></div>
+    </div>
+    <div class="facts"><div class="wrap"><ul id="h-kunye"></ul></div></div>
+  </section>
+
+  <section class="sec" id="projeler">
+    <div class="wrap">
+      <div class="sec-head"><h2>Seçili işler</h2><span id="count"></span></div>
+      <div class="filters" id="filters" role="group" aria-label="Projeleri filtrele"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="sheet" id="sheet">
+      <div class="sheet-top"><button class="close" id="m-close" type="button">Kapat ✕</button></div>
+      <div class="m-media" id="m-media"></div>
+      <div class="sheet-body">
+        <div>
+          <h3 id="m-title"></h3>
+          <p class="sub" id="m-sub"></p>
+          <p class="desc" id="m-desc"></p>
+          <div class="sheet-nav"><button type="button" id="m-prev">← Önceki</button><button type="button" id="m-next">Sonraki →</button></div>
+        </div>
+        <dl id="m-meta"></dl>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec alt" id="hakkimda">
+    <div class="wrap">
+      <div class="sec-head"><h2>Hakkımda</h2></div>
+      <div class="about">
+        <div>
+          <div id="a-metin"></div>
+          <p class="label">Dil</p>
+          <ul class="pills" id="a-dil"></ul>
+        </div>
+        <div>
+          <p class="label">Deneyim</p>
+          <ul class="xp" id="a-deneyim"></ul>
+          <p class="label">Eğitim</p>
+          <ul class="xp" id="a-egitim"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sertifikalar">
+    <div class="wrap">
+      <div class="sec-head"><h2>Sertifikalar</h2><span id="s-sayi"></span></div>
+      <div class="certs" id="certs"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="yazilimlar">
+    <div class="wrap">
+      <div class="sec-head"><h2>Yazılımlar</h2><span>Kullanım düzeyi</span></div>
+      <ul class="soft" id="soft"></ul>
+    </div>
+  </section>
+
+  <section class="contact" id="iletisim">
+    <div class="wrap">
+      <h2 id="c-baslik"></h2>
+      <div class="links" id="links"></div>
+      <footer id="c-alt"></footer>
+    </div>
+  </section>
+
+  <script src="js/icerik.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

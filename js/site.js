@@ -1,0 +1,161 @@
+/* Sayfayı js/icerik.js içindeki window.PORTFOLYO verisinden kurar. İçerik değişikliği için bu dosyaya dokunma. */
+(function () {
+  var D = window.PORTFOLYO;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* Görsel yoksa (henüz img/ klasörüne konmadıysa) pafta ızgaralı yer tutucu göster */
+  function gorsel(src, alt, eager) {
+    return '<img data-ph src="' + esc(src) + '" alt="' + esc(alt) + '"' + (eager ? "" : ' loading="lazy"') + ">";
+  }
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "IMG" || !t.hasAttribute("data-ph")) return;
+    var d = document.createElement("div"); d.className = "ph"; d.textContent = t.alt;
+    var s = document.createElement("small"); s.textContent = t.getAttribute("src"); d.appendChild(s);
+    t.replaceWith(d);
+  }, true);
+
+  /* --- Giriş --- */
+  var K = D.kisi;
+  document.title = K.ad + " · " + K.unvan;
+  $("logo").insertBefore(document.createTextNode(K.ad), $("logo").firstChild);
+  document.querySelectorAll("[data-ad]").forEach(function (el) { el.textContent = K.ad; });
+  $("h-durum").textContent = K.durum;
+  $("h-unvan").textContent = K.unvan;
+  $("h-giris").textContent = K.giris;
+  var foto = $("h-foto");
+  foto.alt = K.ad; foto.src = K.foto;
+  foto.onerror = function () { foto.remove(); };
+  $("h-kunye").innerHTML = K.kunye.map(function (r) {
+    return '<li><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + "</span></li>";
+  }).join("");
+
+  /* --- Projeler --- */
+  var P = D.projeler, shown = P.slice(), aktif = "hepsi";
+  var filters = $("filters");
+  filters.innerHTML = '<button type="button" data-f="hepsi" aria-pressed="true">Hepsi</button>' +
+    Object.keys(D.kategoriler).map(function (k) {
+      return '<button type="button" data-f="' + esc(k) + '" aria-pressed="false">' + esc(D.kategoriler[k]) + "</button>";
+    }).join("");
+
+  function render(f) {
+    aktif = f;
+    shown = P.filter(function (p) { return f === "hepsi" || p.kat === f; });
+    $("grid").innerHTML = shown.map(function (p, i) {
+      var no = String(P.indexOf(p) + 1).padStart(2, "0");
+      return '<button class="card' + (p.pdf === false ? " no-pdf" : "") + '" type="button" data-i="' + i + '">' +
+        '<div class="thumb">' + gorsel("img/" + p.id + ".webp", p.baslik) + '<span class="no">' + no + '</span><span class="more">Detayları gör</span></div>' +
+        '<div class="meta"><h3>' + esc(p.baslik) + '</h3><span class="year">' + esc(p.yil) + "</span></div>" +
+        '<div class="sub">' + esc(p.alt) + "</div>" +
+        '<div class="info-print"><span>' + esc(p.tur) + "</span><span>" + esc(p.konum) + "</span><span>" + esc(p.durum) + "</span></div>" +
+        '<p class="desc-print">' + esc(p.aciklama) + "</p>" +
+        '<div class="tags">' + p.etiketler.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
+        "</button>";
+    }).join("");
+    filters.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
+    $("count").textContent = shown.length + " proje";
+  }
+  filters.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) render(b.dataset.f); });
+  render("hepsi");
+  /* Yazdırırken/PDF'te tüm projeler görünsün */
+  window.addEventListener("beforeprint", function () { if (aktif !== "hepsi") render("hepsi"); });
+
+  /* Detay penceresi */
+  var modal = $("modal"), cur = 0, lastFocus = null;
+  function fill(i) {
+    cur = (i + shown.length) % shown.length;
+    var p = shown[cur];
+    $("m-media").innerHTML = gorsel("img/" + p.id + ".webp", p.baslik, true);
+    $("m-title").textContent = p.baslik;
+    $("m-sub").textContent = p.alt;
+    $("m-desc").textContent = p.aciklama;
+    $("m-meta").innerHTML = [["Tür", p.tur], ["Yıl", p.yil], ["Konum", p.konum], ["Durum", p.durum]]
+      .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
+    $("sheet").scrollTop = 0;
+  }
+  function open(i) { lastFocus = document.activeElement; fill(i); modal.hidden = false; document.body.classList.add("lock"); $("m-close").focus(); }
+  function close() { modal.hidden = true; document.body.classList.remove("lock"); if (lastFocus) lastFocus.focus(); }
+  $("grid").addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) open(+c.dataset.i); });
+  $("m-close").addEventListener("click", close);
+  $("m-prev").addEventListener("click", function () { fill(cur - 1); });
+  $("m-next").addEventListener("click", function () { fill(cur + 1); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (modal.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") fill(cur - 1);
+    if (e.key === "ArrowRight") fill(cur + 1);
+  });
+
+  /* --- Hakkımda --- */
+  $("a-metin").innerHTML = D.hakkimda.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+  $("a-dil").innerHTML = D.diller.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+  function xp(list) {
+    return list.map(function (x) {
+      return '<li><span class="when' + (x.guncel ? " now" : "") + '">' + esc(x.tarih) + "</span><div><b>" + esc(x.rol) +
+        '</b><span class="sub">' + esc(x.yer) + "</span>" + (x.not ? "<small>" + esc(x.not) + "</small>" : "") + "</div></li>";
+    }).join("");
+  }
+  $("a-deneyim").innerHTML = xp(D.deneyim);
+  $("a-egitim").innerHTML = xp(D.egitim);
+
+  /* --- Sertifikalar --- */
+  var S = D.sertifikalar, html = "", n = 0;
+  if (S.one_cikan) {
+    var o = S.one_cikan; n++;
+    html += '<article class="cert feature"><span class="issuer">' + esc(o.veren) + "</span><h3>" + esc(o.baslik) + "</h3><p>" + esc(o.not) + "</p>" +
+      (o.gorsel ? '<div class="doc">' + gorsel(o.gorsel, o.baslik) + "</div>" : "") +
+      (o.belge_no ? '<span class="code">Belge no: ' + esc(o.belge_no) + "</span>" : "") +
+      (o.dogrula ? '<a class="verify" href="' + esc(o.dogrula) + '" target="_blank" rel="noopener">Belgeyi doğrula ↗</a>' : "") + "</article>";
+  }
+  if (S.dil) {
+    var d = S.dil; n++;
+    html += '<article class="cert"><span class="issuer">' + esc(d.veren) + "</span><h3>" + esc(d.baslik) + '</h3><div class="overall"><b>' + esc(d.genel) +
+      "</b><span>" + esc(d.not) + '</span></div><div class="scores">' +
+      d.puanlar.map(function (s) { return "<div><b>" + esc(s[1]) + "</b><span>" + esc(s[0]) + "</span></div>"; }).join("") + "</div></article>";
+  }
+  if (S.diger && S.diger.length) {
+    n += S.diger.length;
+    html += '<div class="mini">' + S.diger.map(function (c) {
+      return '<article class="cert"><span class="issuer">' + esc(c.veren) + "</span><h3>" + esc(c.baslik) + "</h3><p>" + esc(c.not) + "</p></article>";
+    }).join("") + "</div>";
+  }
+  $("certs").innerHTML = html;
+  $("s-sayi").textContent = n + " belge";
+
+  /* --- Yazılımlar --- */
+  $("soft").innerHTML = D.yazilimlar.map(function (y) {
+    return '<li><div class="row">' + esc(y[0]) + "<span>" + esc(y[1]) + '</span></div><div class="bar"><i style="width:' + (+y[2] || 0) + '%"></i></div></li>';
+  }).join("");
+
+  /* --- İletişim --- */
+  var C = D.iletisim;
+  $("c-baslik").textContent = C.baslik;
+  var L = [];
+  if (C.eposta) L.push('<div><span class="k">E-posta</span><a class="v" id="c-mail" href="mailto:' + esc(C.eposta) + '">' + esc(C.eposta) + '</a><button type="button" data-copy="c-mail">Kopyala</button></div>');
+  if (C.telefon) L.push('<div><span class="k">Telefon</span><a class="v" id="c-tel" href="tel:' + esc(C.telefon.replace(/\s/g, "")) + '">' + esc(C.telefon) + '</a><button type="button" data-copy="c-tel">Kopyala</button></div>');
+  if (C.linkedin) L.push('<div><span class="k">LinkedIn</span><a class="v" href="' + esc(C.linkedin.adres) + '" target="_blank" rel="noopener">' + esc(C.linkedin.yazi) + "</a></div>");
+  if (C.konum) L.push('<div><span class="k">Konum</span><span class="v">' + esc(C.konum) + "</span></div>");
+  $("links").innerHTML = L.join("");
+  $("c-alt").textContent = "© " + new Date().getFullYear() + " " + K.ad;
+
+  $("links").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]"); if (!b) return;
+    var t = $(b.dataset.copy).textContent.trim();
+    var done = function () { b.textContent = "Kopyalandı"; setTimeout(function () { b.textContent = "Kopyala"; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+  });
+
+  /* --- Tema --- */
+  $("themeBtn").addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+  });
+
+  /* PDF düğmesi: yayınlanmış portfolyo.pdf yoksa (ör. bilgisayarda dosyayı çift tıklayıp açtıysan) yazdırma penceresini aç */
+  $("pdfBtn").addEventListener("click", function (e) {
+    if (location.protocol === "file:") { e.preventDefault(); window.print(); }
+  });
+})();

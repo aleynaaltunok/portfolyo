@@ -1,0 +1,49 @@
+# Her güncellemede (main dalına push): PDF'i üretir ve siteyi GitHub Pages'te yayınlar.
+# İlk seferde: GitHub → repo → Settings → Pages → Source: "GitHub Actions" seç.
+name: Siteyi ve PDF'i yayınla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright kur
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Site klasörünü hazırla
+        run: |
+          mkdir -p _site
+          cp -r index.html css js img _site/
+      - name: PDF üret
+        run: node scripts/pdf-olustur.mjs _site _site/portfolyo.pdf
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  yayinla:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
