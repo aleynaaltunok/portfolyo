@@ -131,7 +131,8 @@
 
   /* --- İletişim --- */
   var C = D.iletisim;
-  $("c-baslik").textContent = C.baslik;
+  $("c-baslik").textContent = C.baslik || "";
+  $("c-baslik").hidden = !C.baslik;
   var L = [];
   if (C.eposta) L.push('<div><span class="k">E-posta</span><a class="v" id="c-mail" href="mailto:' + esc(C.eposta) + '">' + esc(C.eposta) + '</a><button type="button" data-copy="c-mail">Kopyala</button></div>');
   if (C.telefon) L.push('<div><span class="k">Telefon</span><a class="v" id="c-tel" href="tel:' + esc(C.telefon.replace(/\s/g, "")) + '">' + esc(C.telefon) + '</a><button type="button" data-copy="c-tel">Kopyala</button></div>');

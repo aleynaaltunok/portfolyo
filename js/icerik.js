@@ -105,7 +105,7 @@ window.PORTFOLYO = {
   ],
 
   iletisim: {
-    baslik: "Birlikte bir proje yapalım.",
+    baslik: "", /* boş bırakılırsa başlık görünmez */
     eposta: "arch.aleynaaltunok@gmail.com",
     telefon: "+90 505 125 34 34",
     linkedin: { adres: "https://www.linkedin.com/in/aleynaaltunok-bb0908249/", yazi: "linkedin.com/in/aleynaaltunok" },
