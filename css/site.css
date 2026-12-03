@@ -219,11 +219,13 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .thumb { aspect-ratio: 16 / 7.5; box-shadow: none !important; }
   .about { grid-template-columns: 1fr 1fr; gap: 32px; }
   .certs { display: block; } .certs > * { margin-bottom: 16px; }
-  .cert.feature .doc { max-width: 70%; }
+  .cert.feature .doc { max-width: 50%; }
+  .certs .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .card .desc-print { display: block; margin: 2px 0 0; color: var(--ink); font-size: .95rem; }
   .card .info-print { display: flex !important; gap: 18px; font: 400 .78rem/1.4 var(--f-mono); color: var(--muted); }
-  #hakkimda, #sertifikalar { break-before: page; }
-  #yazilimlar { margin-top: 32px; }
+  #hakkimda { break-before: page; }
+  #sertifikalar { break-before: page; }
+  #yazilimlar { margin-top: 32px; break-inside: avoid; }
   .xp li, .cert, .soft li { break-inside: avoid; }
   .contact { background: none; color: var(--ink); margin-top: 32px; border-top: 2px solid var(--accent); }
   .contact .wrap { padding-block: 20px 0; gap: 16px; }
