@@ -61,7 +61,7 @@ header.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 /* Arka planı kaldırılmış portre, mavi kemerin önünde durur */
 .portrait img { position: relative; width: 100%; max-width: 340px; height: auto; display: block; }
 .facts { border-top: 1px solid var(--line); background: var(--paper); }
-.facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
 .facts li { padding: 18px 16px 18px 0; min-width: 0; }
 .facts li + li { padding-left: 16px; border-left: 1px solid var(--line); }
 .facts .k, .label, .sheet dt { font: 500 .7rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
@@ -105,8 +105,20 @@ header.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 /* Proje detay penceresi */
 .modal { position: fixed; inset: 0; z-index: 20; background: var(--scrim); display: grid; place-items: center; padding: 16px; }
 .sheet { background: var(--paper); color: var(--ink); width: min(1000px, 100%); max-height: 100%; overflow: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
-.sheet .m-media { aspect-ratio: 16 / 9; max-height: 62vh; width: 100%; background: var(--bg); }
-.sheet .m-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sheet .m-media { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 64vh; background: var(--bg); }
+.m-stage { position: absolute; inset: 0; }
+.m-stage img, .m-stage .ph { display: block; width: 100%; height: 100%; object-fit: contain; }
+.g-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--ink); font: 400 1.6rem/1 var(--f-body); cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.g-arrow.prev { left: 12px; } .g-arrow.next { right: 12px; }
+.g-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.g-zoom, .g-count { position: absolute; bottom: 12px; font: 500 .75rem/1 var(--f-mono); padding: 7px 10px; border-radius: 8px; background: rgba(4, 22, 58, .72); color: #fff; text-decoration: none; backdrop-filter: blur(6px); }
+.g-zoom { right: 12px; } .g-count { left: 12px; }
+/* Galeri şeridi */
+.g-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 28px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.g-strip button { flex: 0 0 auto; width: 112px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: var(--bg); cursor: pointer; opacity: .65; transition: opacity .2s, border-color .2s; }
+.g-strip button[aria-current="true"] { border-color: var(--accent); opacity: 1; }
+.g-strip button:hover { opacity: 1; }
+.g-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sheet-body { padding: 24px 28px 28px; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; }
 .sheet h3 { font: 800 clamp(1.6rem, 4vw, 2.3rem)/1.05 var(--f-display); letter-spacing: -.02em; margin: 0 0 4px; }
 .sheet .sub { color: var(--accent); font-weight: 600; margin: 0 0 14px; }
@@ -180,7 +192,7 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .portrait img { max-width: 270px; }
   .portrait::before { width: 240px; }
   .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .grid, .about, .soft, .certs, .mini { grid-template-columns: 1fr; gap: 28px; }
   .cert.feature { grid-row: auto; }
@@ -189,6 +201,9 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .sheet-body { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
   .sheet dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .thumb .more { opacity: 1; transform: none; }
+  .g-strip { padding: 8px 12px; }
+  .g-strip button { width: 88px; }
+  .g-arrow { width: 36px; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
@@ -210,7 +225,9 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .portrait img { max-width: 200px; }
   .portrait::before { width: 175px; }
   .facts { border: 1px solid var(--line); border-radius: 10px; }
-  .facts li:first-child { padding-left: 14px; }
+  .facts ul { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)) !important; }
+  .facts li { padding-left: 14px !important; border-top: 0 !important; }
+  .facts li + li { border-left: 1px solid var(--line) !important; }
   .sec .wrap { padding-block: 0; }
   .sec, .sec.alt { border: 0; background: none; }
   #projeler { break-before: page; }

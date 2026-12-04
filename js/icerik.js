@@ -3,6 +3,8 @@
   - Yeni proje: PROJELER listesine bir blok ekle, görselini img/<id>.webp olarak koy.
   - Sıra: listedeki sıra sitede ve PDF'te aynen kullanılır.
   - "pdf: false" yazarsan proje sitede görünür ama PDF'e girmez.
+  - "galeri": proje açılınca görünen ek görseller (pafta, plan, kesit, analiz…). Sırayla listelenir.
+    Görselleri img/galeri/<id>/ klasörüne koy. Küçük önizleme için aynı adla "-k" ekli dosya (1-k.webp) varsa o kullanılır, yoksa büyüğü.
   Tasarım (css/site.css) ve kod (js/site.js) bu dosyadan beslenir; onlara dokunmana gerek yok.
 */
 window.PORTFOLYO = {
@@ -12,8 +14,11 @@ window.PORTFOLYO = {
     durum: "İstanbul · Kayseri · Seyahat engeli yok",
     giris: "İkon Proje'de mimar olarak çalışıyorum. Konutlardan kamu binalarına, kentsel dönüşümden villa projelerine kadar konsept, vaziyet planı, BIM modeli ve görselleştirme aşamalarında yer alıyorum.",
     foto: "img/aleyna.webp",
+    dogum_tarihi: "02.03.2000", /* GG.AA.YYYY — yaş bundan otomatik hesaplanır */
+    /* Künye: "{yas}" yazan yere güncel yaş gelir */
     kunye: [
       ["Unvan", "Mimar / BIM Uzmanı"],
+      ["Yaş", "{yas}"],
       ["Projeler", "10 seçili iş · 2019–2024"],
       ["Sertifika", "ODTÜ BIM Uzmanı"],
       ["İngilizce", "PTE Academic 53"]
@@ -48,33 +53,43 @@ window.PORTFOLYO = {
   projeler: [
     { id: "urbaniva", kat: "akademik", baslik: "Urbaniva", alt: "Kent Metafiziği · Bitirme Projesi", yil: "Proje 4002",
       tur: "Kültür merkezi", konum: "Sivas", durum: "Akademik", etiketler: ["Bitirme", "Kentsel analiz", "Render"],
+      galeri: ["img/galeri/urbaniva/1.webp", "img/galeri/urbaniva/2.webp"],
       aciklama: "Kızılırmak kıyısında, kentin buluşma ihtiyacına cevap veren bir kültür ve sanat merkezi. Proje, yerleşmenin metafiziğinden yola çıkıyor: insanın bir yere yerleşmesi, huzur bulma ve dünyayı yeniden kurma çabası olarak ele alınıyor. Gösteri salonu, kentsel plaza, atölyeler, sergi salonları ve kütüphane tarihsel gelişim ve nehir analizleri üzerine kurgulandı." },
     { id: "degerlitas", kat: "akademik", baslik: "Aquamnesia", alt: "Değerli Taş · Şehrin Su Hafızası: Değirmen", yil: "Proje 4001",
       tur: "Kentsel bellek", konum: "Sivas", durum: "Akademik", etiketler: ["Analiz paftası", "Konsept", "İllüstrasyon"],
+      galeri: ["img/galeri/degerlitas/1.webp", "img/galeri/degerlitas/2.webp"],
       aciklama: "Sivas merkezindeki eski değirmenlerin yerlerini korumak ve suyun önemini hatırlatmak için, değirmen konumlarını işaret eden soyut elemanlar tasarlandı. Bir zamanlar akan dereler bugün kurumuş, değirmenlerin çoğundan iz kalmamış. Proje, değirmenlerin manevi ve işlevsel değerine dikkat çekerek gelecek kuşaklarda merak uyandırmayı amaçlıyor." },
     { id: "ertek", kat: "mesleki", baslik: "Erciyopolis", alt: "ER-TEK Erciyes Teknopark · İkon Proje", yil: "2023",
       tur: "Teknopark / Ofis", konum: "Kayseri", durum: "Konsept", etiketler: ["Vaziyet planı", "Kütle", "Render"],
+      galeri: ["img/galeri/ertek/1.webp", "img/galeri/ertek/2.webp"],
       aciklama: "Erciyes Teknopark için ofis kuleleri, AR-GE binaları, ofis blokları ve villa ofislerden oluşan bir kampüs önerisi. Vaziyet planı ve kütle yerleşimiyle birlikte kampüsün dış mekân görselleri hazırlandı." },
     { id: "develi", kat: "mesleki", baslik: "Verdelia", alt: "Develi Kentsel Dönüşüm · İkon Proje", yil: "2022",
       tur: "Kentsel dönüşüm", konum: "Develi, Kayseri", durum: "Konsept", etiketler: ["Konut", "Kat planları", "Vaziyet planı"],
+      galeri: ["img/galeri/develi/1.webp", "img/galeri/develi/2.webp", "img/galeri/develi/3.webp"],
       aciklama: "Develi için Z+5 ve Z+7 katlı konut bloklarından oluşan kentsel dönüşüm projesi. Bölgesel ulaşım analizi, etap ve proje alanı çalışması, vaziyet planı, kütle diyagramları, normal kat planı ve mobilyalı daire planları hazırlandı." },
     { id: "ibb", kat: "mesleki", baslik: "Lucidia", alt: "İBB Belediye Hizmet Binası · İkon Proje", yil: "2023",
       tur: "Kamu / Sosyal", konum: "İstanbul", durum: "Konsept", etiketler: ["Kamu", "Kat şemaları", "Render"],
+      galeri: ["img/galeri/ibb/1.webp", "img/galeri/ibb/2.webp"],
       aciklama: "İstanbul Büyükşehir Belediyesi için hizmet binası önerisi. Bodrum ve normal katlar için renk kodlu fonksiyon şemaları, kat kat aksonometrik diyagramlar, peyzajlı vaziyet aksonometrisi ve kent dokusu içinde görselleştirme yapıldı." },
     { id: "matvita", kat: "mesleki", baslik: "Petrasylva", alt: "Matvita Villa Kompleksi · İkon Proje", yil: "2023",
       tur: "Konut / Villa", konum: "Kayseri", durum: "Konsept", etiketler: ["Villa", "İç mekân", "Malzeme panosu"],
+      galeri: ["img/galeri/matvita/1.webp", "img/galeri/matvita/2.webp"],
       aciklama: "Dört villadan oluşan bir villa kompleksi. Taş, ahşap ve koyu metal cepheli dış mekân görselleri; salon, giriş holü ve yemek alanı iç mekân görselleri; malzeme panosu; vaziyet, bodrum, zemin ve normal kat planları hazırlandı." },
     { id: "kucukcalik", kat: "mesleki", baslik: "Agoraya", alt: "Küçükçalık Sosyal Yaşam Merkezi · İkon Proje", yil: "2022",
       tur: "Kentsel dönüşüm", konum: "Kayseri", durum: "Konsept", etiketler: ["Sosyal tesis", "Meydan", "Kolaj"],
+      galeri: ["img/galeri/kucukcalik/1.webp", "img/galeri/kucukcalik/2.webp"],
       aciklama: "Çevresindeki dokuya açılan bir meydan etrafında kurgulanan sosyal yaşam merkezi. Alan analizi, kütle ve fonksiyon diyagramları, vaziyet planı ve kolaj tekniğiyle hazırlanmış perspektif ve sokak siluetleri çalışıldı." },
     { id: "ikon", kat: "grafik", baslik: "Ikonia", alt: "İkon Proje kurumsal tasarım seti", yil: "2024",
       tur: "Kurumsal tasarım", konum: "İkon Proje", durum: "Uygulandı", etiketler: ["Takvim", "Proje kataloğu", "Kimlik kartı"],
+      galeri: ["img/galeri/ikon/1.webp", "img/galeri/ikon/2.webp", "img/galeri/ikon/3.webp", "img/galeri/ikon/4.webp", "img/galeri/ikon/5.webp"],
       aciklama: "İkon Proje için 2024 masa takvimi, ofis projelerini tanıtan proje katalogları (İYTE B2 AR-GE Merkezi, Bornova Öğretmen Evi, Develi Kentsel Dönüşüm ve diğerleri), personel kimlik kartı ve günlük planlayıcı tasarlandı." },
     { id: "globa", kat: "mesleki", baslik: "Hortopia", alt: "Globa Balmumcu · GAD", yil: "2023",
       tur: "Kentsel dönüşüm", konum: "Balmumcu, İstanbul", durum: "Görselleştirme", etiketler: ["Analiz paftası", "Görselleştirme"],
+      galeri: ["img/galeri/globa/1.webp"],
       aciklama: "GAD için İstanbul Balmumcu'daki Globa projesinin konum, ulaşım, fiziki durum, imar durumu ve yeşil alan endeksi analizlerini içeren sunum paftaları hazırlandı; konsept proje görünümleri ve kesit yerleşimi düzenlendi." },
     { id: "bitez", kat: "mesleki", baslik: "Egeria", alt: "Bodrum Bitez Villası · GAD", yil: "2023",
       tur: "Konut / Villa", konum: "Bitez, Bodrum", durum: "Görselleştirme", etiketler: ["Plan render", "Villa"],
+      galeri: ["img/galeri/bitez/1.webp"],
       aciklama: "GAD için Bodrum Bitez'deki villanın bodrum ve zemin kat planları; mahal listesi ve alan hesaplarıyla birlikte renkli ve mobilyalı plan görselleri olarak hazırlandı." }
   ],
 

@@ -27,7 +27,17 @@
   var foto = $("h-foto");
   foto.alt = K.ad; foto.src = K.foto;
   foto.onerror = function () { foto.remove(); };
-  $("h-kunye").innerHTML = K.kunye.map(function (r) {
+  /* Yaş: doğum tarihinden bugüne göre hesaplanır, her yıl kendiliğinden artar */
+  function yas(t) {
+    var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t || ""); if (!m) return "";
+    var d = +m[1], a = +m[2], y = +m[3], n = new Date();
+    var r = n.getFullYear() - y;
+    if (n.getMonth() + 1 < a || (n.getMonth() + 1 === a && n.getDate() < d)) r--;
+    return String(r);
+  }
+  var kunye = K.kunye.map(function (r) { return [r[0], String(r[1]).replace("{yas}", yas(K.dogum_tarihi))]; });
+  $("h-kunye").style.setProperty("--n", kunye.length);
+  $("h-kunye").innerHTML = kunye.map(function (r) {
     return '<li><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + "</span></li>";
   }).join("");
 
@@ -61,12 +71,30 @@
   /* Yazdırırken/PDF'te tüm projeler görünsün */
   window.addEventListener("beforeprint", function () { if (aktif !== "hepsi") render("hepsi"); });
 
-  /* Detay penceresi */
-  var modal = $("modal"), cur = 0, lastFocus = null;
+  /* Detay penceresi: kapak görseli + galeri (paftalar, planlar, kesitler…) */
+  var modal = $("modal"), cur = 0, lastFocus = null, gList = [], gi = 0;
+  function kucuk(src) { return src.replace(/\.(webp|jpe?g|png)$/i, "-k.$1"); }
+  function showImg(i) {
+    gi = (i + gList.length) % gList.length;
+    var src = gList[gi], p = shown[cur];
+    $("m-stage").innerHTML = gorsel(src, p.baslik + " — görsel " + (gi + 1), true);
+    $("g-zoom").href = src;
+    $("g-count").textContent = (gi + 1) + " / " + gList.length;
+    $("g-strip").querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-current", String(k === gi)); });
+    var act = $("g-strip").children[gi]; if (act) act.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
   function fill(i) {
     cur = (i + shown.length) % shown.length;
     var p = shown[cur];
-    $("m-media").innerHTML = gorsel("img/" + p.id + ".webp", p.baslik, true);
+    gList = ["img/" + p.id + ".webp"].concat(p.galeri || []);
+    var multi = gList.length > 1;
+    $("g-prev").hidden = $("g-next").hidden = $("g-count").hidden = !multi;
+    $("g-strip").hidden = !multi;
+    $("g-strip").innerHTML = multi ? gList.map(function (src, k) {
+      var t = k === 0 ? src : kucuk(src);
+      return '<button type="button" data-g="' + k + '"><img src="' + esc(t) + '" data-full="' + esc(src) + '" alt="" loading="lazy"></button>';
+    }).join("") : "";
+    showImg(0);
     $("m-title").textContent = p.baslik;
     $("m-sub").textContent = p.alt;
     $("m-desc").textContent = p.aciklama;
@@ -74,6 +102,21 @@
       .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     $("sheet").scrollTop = 0;
   }
+  /* Küçük önizleme (-k) yoksa büyük görsele dön */
+  $("g-strip").addEventListener("error", function (e) {
+    var t = e.target; if (t.tagName === "IMG" && t.dataset.full && t.getAttribute("src") !== t.dataset.full) t.src = t.dataset.full;
+  }, true);
+  $("g-strip").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) showImg(+b.dataset.g); });
+  $("g-prev").addEventListener("click", function () { showImg(gi - 1); });
+  $("g-next").addEventListener("click", function () { showImg(gi + 1); });
+  /* Dokunmatik: görselde sağa/sola kaydır */
+  var tx = null;
+  $("m-media").addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  $("m-media").addEventListener("touchend", function (e) {
+    if (tx === null || gList.length < 2) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) showImg(gi + (dx < 0 ? 1 : -1));
+  });
   function open(i) { lastFocus = document.activeElement; fill(i); modal.hidden = false; document.body.classList.add("lock"); $("m-close").focus(); }
   function close() { modal.hidden = true; document.body.classList.remove("lock"); if (lastFocus) lastFocus.focus(); }
   $("grid").addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) open(+c.dataset.i); });
@@ -84,8 +127,8 @@
   document.addEventListener("keydown", function (e) {
     if (modal.hidden) return;
     if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") fill(cur - 1);
-    if (e.key === "ArrowRight") fill(cur + 1);
+    if (e.key === "ArrowLeft") showImg(gi - 1);
+    if (e.key === "ArrowRight") showImg(gi + 1);
   });
 
   /* --- Hakkımda --- */

@@ -87,13 +87,20 @@
   <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
     <div class="sheet" id="sheet">
       <div class="sheet-top"><button class="close" id="m-close" type="button">Kapat ✕</button></div>
-      <div class="m-media" id="m-media"></div>
+      <div class="m-media" id="m-media">
+        <div class="m-stage" id="m-stage"></div>
+        <button class="g-arrow prev" id="g-prev" type="button" aria-label="Önceki görsel">‹</button>
+        <button class="g-arrow next" id="g-next" type="button" aria-label="Sonraki görsel">›</button>
+        <a class="g-zoom" id="g-zoom" href="#" target="_blank" rel="noopener">Büyüt ↗</a>
+        <span class="g-count" id="g-count"></span>
+      </div>
+      <div class="g-strip" id="g-strip" role="group" aria-label="Proje görselleri"></div>
       <div class="sheet-body">
         <div>
           <h3 id="m-title"></h3>
           <p class="sub" id="m-sub"></p>
           <p class="desc" id="m-desc"></p>
-          <div class="sheet-nav"><button type="button" id="m-prev">← Önceki</button><button type="button" id="m-next">Sonraki →</button></div>
+          <div class="sheet-nav"><button type="button" id="m-prev">← Önceki proje</button><button type="button" id="m-next">Sonraki proje →</button></div>
         </div>
         <dl id="m-meta"></dl>
       </div>
