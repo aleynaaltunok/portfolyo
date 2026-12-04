@@ -76,23 +76,26 @@
   function kucuk(src) { return src.replace(/\.(webp|jpe?g|png)$/i, "-k.$1"); }
   function showImg(i) {
     gi = (i + gList.length) % gList.length;
-    var src = gList[gi], p = shown[cur];
-    $("m-stage").innerHTML = gorsel(src, p.baslik + " — görsel " + (gi + 1), true);
+    var src = gList[gi].src, ad = gList[gi].ad, p = shown[cur];
+    $("m-stage").innerHTML = gorsel(src, p.baslik + (ad ? " — " + ad : " — görsel " + (gi + 1)), true);
     $("g-zoom").href = src;
-    $("g-count").textContent = (gi + 1) + " / " + gList.length;
+    $("g-count").textContent = (gi + 1) + " / " + gList.length + (ad ? " · " + ad : "");
     $("g-strip").querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-current", String(k === gi)); });
     var act = $("g-strip").children[gi]; if (act) act.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   function fill(i) {
     cur = (i + shown.length) % shown.length;
     var p = shown[cur];
-    gList = ["img/" + p.id + ".webp"].concat(p.galeri || []);
+    /* Galeri öğesi: "yol" ya da ["yol", "Görsel adı"] */
+    gList = [{ src: "img/" + p.id + ".webp", ad: "" }].concat((p.galeri || []).map(function (g) {
+      return Array.isArray(g) ? { src: g[0], ad: g[1] || "" } : { src: g, ad: "" };
+    }));
     var multi = gList.length > 1;
     $("g-prev").hidden = $("g-next").hidden = $("g-count").hidden = !multi;
     $("g-strip").hidden = !multi;
-    $("g-strip").innerHTML = multi ? gList.map(function (src, k) {
-      var t = k === 0 ? src : kucuk(src);
-      return '<button type="button" data-g="' + k + '"><img src="' + esc(t) + '" data-full="' + esc(src) + '" alt="" loading="lazy"></button>';
+    $("g-strip").innerHTML = multi ? gList.map(function (g, k) {
+      var t = k === 0 ? g.src : kucuk(g.src);
+      return '<button type="button" data-g="' + k + '" title="' + esc(g.ad) + '"><img src="' + esc(t) + '" data-full="' + esc(g.src) + '" alt="' + esc(g.ad) + '" loading="lazy"></button>';
     }).join("") : "";
     showImg(0);
     $("m-title").textContent = p.baslik;

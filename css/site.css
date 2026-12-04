@@ -112,7 +112,7 @@ header.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 .g-arrow.prev { left: 12px; } .g-arrow.next { right: 12px; }
 .g-arrow:hover { border-color: var(--accent); color: var(--accent); }
 .g-zoom, .g-count { position: absolute; bottom: 12px; font: 500 .75rem/1 var(--f-mono); padding: 7px 10px; border-radius: 8px; background: rgba(4, 22, 58, .72); color: #fff; text-decoration: none; backdrop-filter: blur(6px); }
-.g-zoom { right: 12px; } .g-count { left: 12px; }
+.g-zoom { right: 12px; } .g-count { left: 12px; max-width: calc(100% - 120px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Galeri şeridi */
 .g-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 28px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
 .g-strip button { flex: 0 0 auto; width: 112px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: var(--bg); cursor: pointer; opacity: .65; transition: opacity .2s, border-color .2s; }
