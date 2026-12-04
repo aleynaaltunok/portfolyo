@@ -9,15 +9,15 @@ Bu klasöre aşağıdaki adlarla görselleri koy. Eksik olan görselin yerinde s
 | `aleyna.webp` | Giriş bölümündeki portre (arka planı şeffaf, dikey, ~600×980 px ideal) |
 | `odtu-bim.webp` | ODTÜ BIM sertifikası görseli (yatay, ~1100×778 px) |
 | `urbaniva.webp` | Urbaniva |
-| `degerlitas.webp` | Aquamnesia |
-| `ertek.webp` | Erciyopolis |
-| `develi.webp` | Verdelia |
-| `ibb.webp` | Lucidia |
-| `matvita.webp` | Petrasylva |
-| `kucukcalik.webp` | Agoraya |
-| `ikon.webp` | Ikonia |
-| `globa.webp` | Hortopia |
-| `bitez.webp` | Egeria |
+| `degerlitas.webp` | Değerli Taş |
+| `ertek.webp` | ER-TEK |
+| `develi.webp` | Develi Kentsel Dönüşüm |
+| `ibb.webp` | İBB |
+| `matvita.webp` | Mat Vita |
+| `kucukcalik.webp` | Küçükçalık |
+| `ikon.webp` | İkon Proje Kurumsal |
+| `globa.webp` | Globa |
+| `bitez.webp` | Bodrum Bitez |
 
 Proje görselleri yatay olmalı (16:10 civarı, en az 1600 px genişlik). Dosya adı, `js/icerik.js` içindeki projenin `id` değeriyle aynı olmalı.
 
