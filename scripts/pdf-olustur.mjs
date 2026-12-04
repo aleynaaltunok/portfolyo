@@ -27,8 +27,11 @@ await page.evaluate(async () => {
     const s = Math.min(1, 1600 / i.naturalWidth);
     const c = document.createElement("canvas");
     c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s);
-    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    const g = c.getContext("2d");
     g.drawImage(i, 0, 0, c.width, c.height);
+    // Şeffaf görseller (ör. arka planı silinmiş portre) PNG kalır; diğerleri JPEG olur
+    if (g.getImageData(0, 0, 1, 1).data[3] < 255) return 0;
+    g.globalCompositeOperation = "destination-over"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
     return new Promise((r) => { i.onload = r; i.src = c.toDataURL("image/jpeg", 0.82); });
   }));
 });
