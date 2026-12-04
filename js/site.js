@@ -1,6 +1,12 @@
 /* Sayfayı js/icerik.js içindeki window.PORTFOLYO verisinden kurar. İçerik değişikliği için bu dosyaya dokunma. */
 (function () {
   var D = window.PORTFOLYO;
+  var T = D.arayuz || {};
+  /* Arayüz yazısı: t("meta.tur") → T.meta.tur */
+  function t(k, yedek) { var v = k.split(".").reduce(function (o, x) { return o && o[x]; }, T); return v == null ? yedek : v; }
+  if (T.dil) document.documentElement.lang = T.dil;
+  document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t, el.textContent); });
+  document.querySelectorAll("[data-t-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.tAria, el.getAttribute("aria-label"))); });
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -44,7 +50,7 @@
   /* --- Projeler --- */
   var P = D.projeler, shown = P.slice(), aktif = "hepsi";
   var filters = $("filters");
-  filters.innerHTML = '<button type="button" data-f="hepsi" aria-pressed="true">Hepsi</button>' +
+  filters.innerHTML = '<button type="button" data-f="hepsi" aria-pressed="true">' + esc(t("hepsi", "All")) + '</button>' +
     Object.keys(D.kategoriler).map(function (k) {
       return '<button type="button" data-f="' + esc(k) + '" aria-pressed="false">' + esc(D.kategoriler[k]) + "</button>";
     }).join("");
@@ -55,7 +61,7 @@
     $("grid").innerHTML = shown.map(function (p, i) {
       var no = String(P.indexOf(p) + 1).padStart(2, "0");
       return '<button class="card' + (p.pdf === false ? " no-pdf" : "") + '" type="button" data-i="' + i + '">' +
-        '<div class="thumb">' + gorsel("img/" + p.id + ".webp", p.baslik) + '<span class="no">' + no + '</span><span class="more">Detayları gör</span></div>' +
+        '<div class="thumb">' + gorsel("img/" + p.id + ".webp", p.baslik) + '<span class="no">' + no + '</span><span class="more">' + esc(t("detay", "View details")) + '</span></div>' +
         '<div class="meta"><h3>' + esc(p.baslik) + '</h3><span class="year">' + esc(p.yil) + "</span></div>" +
         '<div class="sub">' + esc(p.alt) + "</div>" +
         '<div class="info-print"><span>' + esc(p.tur) + "</span><span>" + esc(p.konum) + "</span><span>" + esc(p.durum) + "</span></div>" +
@@ -64,7 +70,7 @@
         "</button>";
     }).join("");
     filters.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
-    $("count").textContent = shown.length + " proje";
+    $("count").textContent = shown.length + " " + (shown.length === 1 ? t("tek_proje", "project") : t("proje", "projects"));
   }
   filters.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) render(b.dataset.f); });
   render("hepsi");
@@ -77,7 +83,7 @@
   function showImg(i) {
     gi = (i + gList.length) % gList.length;
     var src = gList[gi].src, ad = gList[gi].ad, p = shown[cur];
-    $("m-stage").innerHTML = gorsel(src, p.baslik + (ad ? " — " + ad : " — görsel " + (gi + 1)), true);
+    $("m-stage").innerHTML = gorsel(src, p.baslik + (ad ? " — " + ad : " — " + t("gorsel", "image") + " " + (gi + 1)), true);
     $("g-zoom").href = src;
     $("g-count").textContent = (gi + 1) + " / " + gList.length + (ad ? " · " + ad : "");
     $("g-strip").querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-current", String(k === gi)); });
@@ -101,7 +107,7 @@
     $("m-title").textContent = p.baslik;
     $("m-sub").textContent = p.alt;
     $("m-desc").textContent = p.aciklama;
-    $("m-meta").innerHTML = [["Tür", p.tur], ["Yıl", p.yil], ["Konum", p.konum], ["Durum", p.durum]]
+    $("m-meta").innerHTML = [[t("meta.tur", "Type"), p.tur], [t("meta.yil", "Year"), p.yil], [t("meta.konum", "Location"), p.konum], [t("meta.durum", "Status"), p.durum]]
       .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     $("sheet").scrollTop = 0;
   }
@@ -152,8 +158,8 @@
     var o = S.one_cikan; n++;
     html += '<article class="cert feature"><span class="issuer">' + esc(o.veren) + "</span><h3>" + esc(o.baslik) + "</h3><p>" + esc(o.not) + "</p>" +
       (o.gorsel ? '<div class="doc">' + gorsel(o.gorsel, o.baslik) + "</div>" : "") +
-      (o.belge_no ? '<span class="code">Belge no: ' + esc(o.belge_no) + "</span>" : "") +
-      (o.dogrula ? '<a class="verify" href="' + esc(o.dogrula) + '" target="_blank" rel="noopener">Belgeyi doğrula ↗</a>' : "") + "</article>";
+      (o.belge_no ? '<span class="code">' + esc(t("belge_no", "Certificate no")) + ': ' + esc(o.belge_no) + "</span>" : "") +
+      (o.dogrula ? '<a class="verify" href="' + esc(o.dogrula) + '" target="_blank" rel="noopener">' + esc(t("dogrula", "Verify ↗")) + '</a>' : "") + "</article>";
   }
   if (S.dil) {
     var d = S.dil; n++;
@@ -168,7 +174,7 @@
     }).join("") + "</div>";
   }
   $("certs").innerHTML = html;
-  $("s-sayi").textContent = n + " belge";
+  $("s-sayi").textContent = n + " " + t("belge", "certificates");
 
   /* --- Yazılımlar --- */
   $("soft").innerHTML = D.yazilimlar.map(function (y) {
@@ -180,17 +186,17 @@
   $("c-baslik").textContent = C.baslik || "";
   $("c-baslik").hidden = !C.baslik;
   var L = [];
-  if (C.eposta) L.push('<div><span class="k">E-posta</span><a class="v" id="c-mail" href="mailto:' + esc(C.eposta) + '">' + esc(C.eposta) + '</a><button type="button" data-copy="c-mail">Kopyala</button></div>');
-  if (C.telefon) L.push('<div><span class="k">Telefon</span><a class="v" id="c-tel" href="tel:' + esc(C.telefon.replace(/\s/g, "")) + '">' + esc(C.telefon) + '</a><button type="button" data-copy="c-tel">Kopyala</button></div>');
-  if (C.linkedin) L.push('<div><span class="k">LinkedIn</span><a class="v" href="' + esc(C.linkedin.adres) + '" target="_blank" rel="noopener">' + esc(C.linkedin.yazi) + "</a></div>");
-  if (C.konum) L.push('<div><span class="k">Konum</span><span class="v">' + esc(C.konum) + "</span></div>");
+  if (C.eposta) L.push('<div><span class="k">' + esc(t("iletisim.eposta", "Email")) + '</span><a class="v" id="c-mail" href="mailto:' + esc(C.eposta) + '">' + esc(C.eposta) + '</a><button type="button" data-copy="c-mail">' + esc(t("iletisim.kopyala", "Copy")) + '</button></div>');
+  if (C.telefon) L.push('<div><span class="k">' + esc(t("iletisim.telefon", "Phone")) + '</span><a class="v" id="c-tel" href="tel:' + esc(C.telefon.replace(/\s/g, "")) + '">' + esc(C.telefon) + '</a><button type="button" data-copy="c-tel">' + esc(t("iletisim.kopyala", "Copy")) + '</button></div>');
+  if (C.linkedin) L.push('<div><span class="k">' + esc(t("iletisim.linkedin", "LinkedIn")) + '</span><a class="v" href="' + esc(C.linkedin.adres) + '" target="_blank" rel="noopener">' + esc(C.linkedin.yazi) + "</a></div>");
+  if (C.konum) L.push('<div><span class="k">' + esc(t("iletisim.konum", "Location")) + '</span><span class="v">' + esc(C.konum) + "</span></div>");
   $("links").innerHTML = L.join("");
   $("c-alt").textContent = "© " + new Date().getFullYear() + " " + K.ad;
 
   $("links").addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]"); if (!b) return;
     var t = $(b.dataset.copy).textContent.trim();
-    var done = function () { b.textContent = "Kopyalandı"; setTimeout(function () { b.textContent = "Kopyala"; }, 1500); };
+    var done = function () { b.textContent = t("iletisim.kopyalandi", "Copied"); setTimeout(function () { b.textContent = t("iletisim.kopyala", "Copy"); }, 1500); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
   });
 
