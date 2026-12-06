@@ -41,7 +41,7 @@
     if (n.getMonth() + 1 < a || (n.getMonth() + 1 === a && n.getDate() < d)) r--;
     return String(r);
   }
-  var kunye = K.kunye.map(function (r) { return [r[0], String(r[1]).replace("{yas}", yas(K.dogum_tarihi))]; });
+  var kunye = K.kunye.map(function (r) { return [r[0], String(r[1]).replace("{yas}", yas(K.dogum_tarihi)).replace("{proje}", D.projeler.length)]; });
   $("h-kunye").style.setProperty("--n", kunye.length);
   $("h-kunye").innerHTML = kunye.map(function (r) {
     return '<li><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + "</span></li>";
@@ -108,6 +108,7 @@
     $("m-sub").textContent = p.alt;
     $("m-desc").textContent = p.aciklama;
     $("m-meta").innerHTML = [[t("meta.tur", "Type"), p.tur], [t("meta.yil", "Year"), p.yil], [t("meta.konum", "Location"), p.konum], [t("meta.durum", "Status"), p.durum]]
+      .filter(function (r) { return r[1]; })
       .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     $("sheet").scrollTop = 0;
   }
