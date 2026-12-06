@@ -65,7 +65,7 @@
         '<div class="meta"><h3>' + esc(p.baslik) + '</h3><span class="year">' + esc(p.yil) + "</span></div>" +
         '<div class="sub">' + esc(p.alt) + "</div>" +
         '<div class="info-print"><span>' + esc(p.tur) + "</span><span>" + esc(p.konum) + "</span><span>" + esc(p.durum) + "</span></div>" +
-        '<p class="desc-print">' + esc(p.aciklama) + "</p>" +
+        '<p class="desc-print">' + esc(p.aciklama) + (p.gorev ? '<br><b>' + esc(t("meta.gorev", "My role")) + ':</b> ' + esc(p.gorev) : "") + "</p>" +
         '<div class="tags">' + p.etiketler.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
         "</button>";
     }).join("");
@@ -107,7 +107,7 @@
     $("m-title").textContent = p.baslik;
     $("m-sub").textContent = p.alt;
     $("m-desc").textContent = p.aciklama;
-    $("m-meta").innerHTML = [[t("meta.tur", "Type"), p.tur], [t("meta.yil", "Year"), p.yil], [t("meta.konum", "Location"), p.konum], [t("meta.durum", "Status"), p.durum]]
+    $("m-meta").innerHTML = [[t("meta.tur", "Type"), p.tur], [t("meta.yil", "Year"), p.yil], [t("meta.konum", "Location"), p.konum], [t("meta.durum", "Status"), p.durum], [t("meta.gorev", "My role"), p.gorev]]
       .filter(function (r) { return r[1]; })
       .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     $("sheet").scrollTop = 0;

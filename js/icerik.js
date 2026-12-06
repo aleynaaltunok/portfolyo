@@ -37,7 +37,7 @@ window.PORTFOLYO = {
 
   deneyim: [
     { tarih: "Mar 2023 – Present", guncel: true, rol: "Architect", yer: "İkon Proje · Kayseri",
-      not: "ER-TEK Erciyes Technopark, İBB Municipal Service Building, Mat Vita villa complex, corporate design" },
+      not: "Site, base (massing) and façade modelling, presentations and revisions as part of the project team on residential, education, hospitality, commercial and public projects; ER-TEK Erciyes Technopark, İBB Municipal Service Building, Mat Vita villa complex; corporate design" },
     { tarih: "Jan 2023 – Mar 2023", rol: "Architectural Intern", yer: "GAD · Istanbul",
       not: "Globa Balmumcu, Bodrum Bitez villa visualisation" },
     { tarih: "Jul 2022 – Sep 2022", rol: "Architectural Intern", yer: "İkon Proje · Kayseri",
@@ -169,14 +169,6 @@ window.PORTFOLYO = {
         ["img/galeri/ikon/13.webp", "Daily planner"]
       ],
       aciklama: "For İkon Proje I designed the 2024 desk calendar, catalogues presenting the office's projects (İYTE B2 R&D Centre, Bornova Teachers' House, Develi Urban Transformation and others), the staff ID card and a daily planner." },
-    { id: "globa", kat: "mesleki", baslik: "Globa", alt: "Urban Transformation · GAD", yil: "2023",
-      tur: "Urban transformation", konum: "Balmumcu, Istanbul", durum: "Visualisation", etiketler: ["Analysis board", "Visualisation"],
-      galeri: [
-        ["img/galeri/globa/1.webp", "Presentation sheet: location and transport"],
-        ["img/galeri/globa/2.webp", "Presentation sheet: site, zoning and green space"],
-        ["img/galeri/globa/3.webp", "Presentation sheet: mixed-use programme"]
-      ],
-      aciklama: "For GAD, I prepared presentation sheets for the Globa project in Balmumcu, Istanbul, covering location, transport, existing conditions, zoning and green space index analyses, and laid out the concept views and section." },
     { id: "bitez", kat: "mesleki", baslik: "Bodrum Bitez", alt: "Villa · GAD", yil: "2023",
       tur: "Residential / Villa", konum: "Bitez, Bodrum", durum: "Visualisation", etiketler: ["Plan render", "Villa"],
       galeri: [
@@ -184,29 +176,8 @@ window.PORTFOLYO = {
         ["img/galeri/bitez/2.webp", "Basement floor plan"]
       ],
       aciklama: "For GAD, I produced coloured, furnished plan visualisations of the basement and ground floors of a villa in Bitez, Bodrum, complete with room schedules and area calculations." },
-    /* --- 6 Aralık 2026: PROJELER klasöründen eklenenler (yıl/konum/durum bilgisi eksik olanlar boş) --- */
-    { id: "address-sahabiye", kat: "mesleki", baslik: "Address Sahabiye", alt: "Residential Towers", yil: "",
-      tur: "Residential / High-rise", konum: "Sahabiye, Kayseri", durum: "", etiketler: ["Housing", "High-rise", "Render"],
-      galeri: [
-        ["img/galeri/address-sahabiye/2.webp", "Aerial view"],
-        ["img/galeri/address-sahabiye/3.webp", "Aerial view"],
-        ["img/galeri/address-sahabiye/4.webp", "Exterior view"],
-        ["img/galeri/address-sahabiye/5.webp", "Exterior view"],
-        ["img/galeri/address-sahabiye/6.webp", "Aerial view"],
-        ["img/galeri/address-sahabiye/7.webp", "Night view"],
-        ["img/galeri/address-sahabiye/8.webp", "Night view"],
-        ["img/galeri/address-sahabiye/9.webp", "Exterior view"],
-        ["img/galeri/address-sahabiye/10.webp", "Exterior view"],
-        ["img/galeri/address-sahabiye/11.webp", "Rooftop"],
-        ["img/galeri/address-sahabiye/12.webp", "Entrance lobby"],
-        ["img/galeri/address-sahabiye/13.webp", "Swimming pool"],
-        ["img/galeri/address-sahabiye/14.webp", "Café"],
-        ["img/galeri/address-sahabiye/15.webp", "Café"],
-        ["img/galeri/address-sahabiye/16.webp", "Café"],
-        ["img/galeri/address-sahabiye/17.webp", "Café"]
-      ],
-      aciklama: "A residential high-rise development in Sahabiye, Kayseri. The visualisation set covers the towers at street level, aerial and night views, and the shared amenities: entrance lobby, swimming pool and café." },
-    { id: "kayseri-station", kat: "mesleki", baslik: "Kayseri Station", alt: "Residential Development", yil: "",
+    /* --- 6 Aralık 2026: PROJELER klasöründen eklenenler. "gorev": projedeki görevim (pencerede "My role" olarak görünür) --- */
+    { id: "kayseri-station", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Kayseri Station", alt: "Residential Development", yil: "",
       tur: "Residential / Mixed-use", konum: "Kayseri", durum: "", etiketler: ["Housing", "Landscape", "Apartment plans"],
       galeri: [
         ["img/galeri/kayseri-station/2.webp", "Exterior view"],
@@ -223,7 +194,7 @@ window.PORTFOLYO = {
         ["img/galeri/kayseri-station/13.webp", "Block M apartment plan"]
       ],
       aciklama: "A residential development in Kayseri with mid-rise blocks around landscaped courtyards. The work includes street-level, courtyard and aerial visualisations, and furnished apartment plans for blocks K, L and M." },
-    { id: "tema", kat: "mesleki", baslik: "TEMA", alt: "Residential Development", yil: "",
+    { id: "tema", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "TEMA", alt: "Residential Development", yil: "",
       tur: "Residential", konum: "", durum: "", etiketler: ["Housing", "Site plan", "Floor plans"],
       galeri: [
         ["img/galeri/tema/2.webp", "Exterior view"],
@@ -248,25 +219,7 @@ window.PORTFOLYO = {
         ["img/galeri/tema/21.webp", "Block F1 typical floor plan"]
       ],
       aciklama: "A residential development of mid-rise blocks arranged around a landscaped central garden. The work includes site analyses, the site key plan, ground and typical floor plans for several blocks, and day and night visualisations." },
-    { id: "malatya-yakinca", kat: "mesleki", baslik: "Malatya Yakınca", alt: "Neighbourhood Renewal", yil: "",
-      tur: "Residential / Urban renewal", konum: "Yakınca, Malatya", durum: "", etiketler: ["Housing", "Earthquake recovery", "Analysis"],
-      galeri: [
-        ["img/galeri/malatya-yakinca/2.webp", "Exterior view"],
-        ["img/galeri/malatya-yakinca/3.webp", "Street view"],
-        ["img/galeri/malatya-yakinca/4.webp", "Exterior view"],
-        ["img/galeri/malatya-yakinca/5.webp", "Exterior view"],
-        ["img/galeri/malatya-yakinca/6.webp", "Aerial view"],
-        ["img/galeri/malatya-yakinca/7.webp", "Wider context analysis"],
-        ["img/galeri/malatya-yakinca/8.webp", "Approach to the site"],
-        ["img/galeri/malatya-yakinca/9.webp", "Earthquake risk analysis"],
-        ["img/galeri/malatya-yakinca/10.webp", "Landmarks"],
-        ["img/galeri/malatya-yakinca/11.webp", "Sun and wind analysis"],
-        ["img/galeri/malatya-yakinca/12.webp", "Site plan"],
-        ["img/galeri/malatya-yakinca/13.webp", "Block layout"],
-        ["img/galeri/malatya-yakinca/14.webp", "Typical floor plan"]
-      ],
-      aciklama: "A neighbourhood-scale housing project in Yakınca, Malatya. The work covers wider-context, earthquake-risk and sun-and-wind analyses, the approach to the site, the site plan and typical floor plan, and exterior visualisations of the residential blocks." },
-    { id: "hatay-bitisik", kat: "mesleki", baslik: "Hatay Bitişik", alt: "Neighbourhood Renewal", yil: "",
+    { id: "hatay-bitisik", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Hatay Bitişik", alt: "Neighbourhood Renewal", yil: "",
       tur: "Residential / Urban renewal", konum: "Hatay", durum: "", etiketler: ["Housing", "Earthquake recovery", "Floor plans"],
       galeri: [
         ["img/galeri/hatay-bitisik/2.webp", "Aerial view"],
@@ -294,31 +247,7 @@ window.PORTFOLYO = {
         ["img/galeri/hatay-bitisik/24.webp", "Block E typical floor plan"]
       ],
       aciklama: "A housing project for the Bitişik neighbourhood in Hatay. The work includes location, land-use, topography and sun-and-wind analyses, typical floor plans for blocks A to E, and aerial and street-level visualisations." },
-    { id: "iyte-g2-g5", kat: "mesleki", baslik: "İYTE G2–G5", alt: "Campus Buildings", yil: "",
-      tur: "Education / Research", konum: "Urla, İzmir", durum: "", etiketler: ["Campus", "Analysis", "Render"],
-      galeri: [
-        ["img/galeri/iyte-g2-g5/2.webp", "Aerial view"],
-        ["img/galeri/iyte-g2-g5/3.webp", "Aerial view"],
-        ["img/galeri/iyte-g2-g5/4.webp", "Aerial view"],
-        ["img/galeri/iyte-g2-g5/5.webp", "Entrance"],
-        ["img/galeri/iyte-g2-g5/6.webp", "Exterior view"],
-        ["img/galeri/iyte-g2-g5/7.webp", "Exterior view"],
-        ["img/galeri/iyte-g2-g5/8.webp", "Exterior view"],
-        ["img/galeri/iyte-g2-g5/9.webp", "Exterior view"],
-        ["img/galeri/iyte-g2-g5/10.webp", "Aerial view"],
-        ["img/galeri/iyte-g2-g5/11.webp", "Exterior view"],
-        ["img/galeri/iyte-g2-g5/12.webp", "Exterior view"],
-        ["img/galeri/iyte-g2-g5/13.webp", "Aerial view"],
-        ["img/galeri/iyte-g2-g5/14.webp", "City context: İzmir"],
-        ["img/galeri/iyte-g2-g5/15.webp", "Campus context"],
-        ["img/galeri/iyte-g2-g5/16.webp", "Distance analysis"],
-        ["img/galeri/iyte-g2-g5/17.webp", "Slope analysis"],
-        ["img/galeri/iyte-g2-g5/18.webp", "Sun and wind analysis"],
-        ["img/galeri/iyte-g2-g5/19.webp", "Site plan"],
-        ["img/galeri/iyte-g2-g5/20.webp", "Ground floor plan"]
-      ],
-      aciklama: "A group of buildings (G2–G5) for the İzmir Institute of Technology campus. The work covers city-scale and site analyses (distances, slope, sun and wind), the site and ground floor plans, and aerial and eye-level visualisations." },
-    { id: "ahievran", kat: "mesleki", baslik: "Ahievran", alt: "Residential and Commercial", yil: "",
+    { id: "ahievran", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ahievran", alt: "Residential and Commercial", yil: "",
       tur: "Mixed-use", konum: "", durum: "", etiketler: ["Housing", "Retail podium", "Render"],
       galeri: [
         ["img/galeri/ahievran/2.webp", "Exterior view"],
@@ -332,7 +261,7 @@ window.PORTFOLYO = {
         ["img/galeri/ahievran/10.webp", "Exterior view"]
       ],
       aciklama: "A mixed-use development of residential blocks above a continuous retail podium. The visualisations show the shopfronts, the podium terraces, the pool and the development from the air." },
-    { id: "derince", kat: "mesleki", baslik: "Derince Barrier-Free Living Centre", alt: "Social Facility", yil: "",
+    { id: "derince", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Derince Barrier-Free Living Centre", alt: "Social Facility", yil: "",
       tur: "Public / Social", konum: "Derince, Kocaeli", durum: "", etiketler: ["Public", "Accessibility", "Render"],
       galeri: [
         ["img/galeri/derince/2.webp", "Aerial view"],
@@ -343,18 +272,7 @@ window.PORTFOLYO = {
         ["img/galeri/derince/7.webp", "Exterior view"]
       ],
       aciklama: "A barrier-free living centre in Derince, Kocaeli. The visualisations show the building from the air, its entrances and landscaped approach." },
-    { id: "kocasinan-ozel-egitim", kat: "mesleki", baslik: "Kocasinan Special Education Centre", alt: "Education", yil: "",
-      tur: "Education", konum: "Kocasinan, Kayseri", durum: "", etiketler: ["School", "Education", "Render"],
-      galeri: [
-        ["img/galeri/kocasinan-ozel-egitim/2.webp", "Schoolyard"],
-        ["img/galeri/kocasinan-ozel-egitim/3.webp", "Schoolyard"],
-        ["img/galeri/kocasinan-ozel-egitim/4.webp", "Aerial view"],
-        ["img/galeri/kocasinan-ozel-egitim/5.webp", "Exterior view"],
-        ["img/galeri/kocasinan-ozel-egitim/6.webp", "Exterior view"],
-        ["img/galeri/kocasinan-ozel-egitim/7.webp", "Exterior view"]
-      ],
-      aciklama: "A special education centre in Kocasinan, Kayseri. The visualisations show the entrance, the schoolyard and the building from the air." },
-    { id: "kecioren-anaokulu", kat: "mesleki", baslik: "Keçiören Kindergarten", alt: "Education", yil: "",
+    { id: "kecioren-anaokulu", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Keçiören Kindergarten", alt: "Education", yil: "",
       tur: "Education", konum: "Keçiören, Ankara", durum: "", etiketler: ["School", "Kindergarten", "Render"],
       galeri: [
         ["img/galeri/kecioren-anaokulu/2.webp", "Entrance"],
@@ -368,7 +286,7 @@ window.PORTFOLYO = {
         ["img/galeri/kecioren-anaokulu/10.webp", "Site plan"]
       ],
       aciklama: "A kindergarten in Keçiören, Ankara, with a colourful façade and play areas. The visualisations show the building at street level, the playground and the site from the air." },
-    { id: "didim-hotel", kat: "mesleki", baslik: "Didim Hotel", alt: "Resort Hotel", yil: "",
+    { id: "didim-hotel", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Didim Hotel", alt: "Resort Hotel", yil: "",
       tur: "Hospitality", konum: "Didim", durum: "", etiketler: ["Hotel", "Resort", "Render"],
       galeri: [
         ["img/galeri/didim-hotel/2.webp", "Entrance"],
@@ -379,46 +297,7 @@ window.PORTFOLYO = {
         ["img/galeri/didim-hotel/7.webp", "Shopping arcade"]
       ],
       aciklama: "A low-rise resort hotel in Didim. The visualisations show the pool terraces, the entrance, the beachfront from the air and the shopping arcade." },
-    { id: "kums-mall", kat: "mesleki", baslik: "Kumsmall", alt: "Kayseri International Furniture Centre", yil: "",
-      tur: "Commercial / Retail", konum: "Kayseri", durum: "", etiketler: ["Shopping centre", "Render", "Interior"],
-      galeri: [
-        ["img/galeri/kums-mall/2.webp", "Aerial view"],
-        ["img/galeri/kums-mall/3.webp", "Entrance plaza"],
-        ["img/galeri/kums-mall/4.webp", "Exterior view"],
-        ["img/galeri/kums-mall/5.webp", "Entrance"],
-        ["img/galeri/kums-mall/6.webp", "Exterior view"],
-        ["img/galeri/kums-mall/7.webp", "Exterior view"],
-        ["img/galeri/kums-mall/8.webp", "Interior"],
-        ["img/galeri/kums-mall/9.webp", "Interior"],
-        ["img/galeri/kums-mall/10.webp", "Interior"]
-      ],
-      aciklama: "Kayseri International Furniture Centre (Kumsmall), a large retail building. The visualisations show the façades, the entrance plaza and the building from the air, alongside interior views." },
-    { id: "qmall-eskisehir", kat: "mesleki", baslik: "QMall", alt: "Shopping Centre", yil: "",
-      tur: "Commercial / Retail", konum: "Eskişehir", durum: "", etiketler: ["Shopping centre", "Massing", "Render"],
-      galeri: [
-        ["img/galeri/qmall-eskisehir/2.webp", "Exterior view"],
-        ["img/galeri/qmall-eskisehir/3.webp", "Exterior view"],
-        ["img/galeri/qmall-eskisehir/4.webp", "Exterior view"],
-        ["img/galeri/qmall-eskisehir/5.webp", "Exterior view"],
-        ["img/galeri/qmall-eskisehir/6.webp", "Exterior view"],
-        ["img/galeri/qmall-eskisehir/7.webp", "Street view"],
-        ["img/galeri/qmall-eskisehir/8.webp", "Massing studies"]
-      ],
-      aciklama: "A shopping centre in Eskişehir with a glazed market hall and a brick tower. The work includes massing studies and street-level visualisations." },
-    { id: "ildem-avm", kat: "mesleki", baslik: "İldem Park", alt: "Shopping Centre", yil: "",
-      tur: "Commercial / Retail", konum: "", durum: "", etiketler: ["Shopping centre", "Interior", "Render"],
-      galeri: [
-        ["img/galeri/ildem-avm/2.webp", "Exterior view"],
-        ["img/galeri/ildem-avm/3.webp", "Aerial view"],
-        ["img/galeri/ildem-avm/4.webp", "Exterior view"],
-        ["img/galeri/ildem-avm/5.webp", "Exterior view"],
-        ["img/galeri/ildem-avm/6.webp", "Night view"],
-        ["img/galeri/ildem-avm/7.webp", "Food court"],
-        ["img/galeri/ildem-avm/8.webp", "Atrium"],
-        ["img/galeri/ildem-avm/9.webp", "Atrium"]
-      ],
-      aciklama: "A shopping centre with a sculptural roof and turquoise façade panels. The visualisations show the building from the street and the air, as well as the interior atrium and food court." },
-    { id: "woxx-avm", kat: "mesleki", baslik: "Woxx", alt: "Shopping Centre", yil: "",
+    { id: "woxx-avm", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Woxx", alt: "Shopping Centre", yil: "",
       tur: "Commercial / Retail", konum: "", durum: "", etiketler: ["Retail", "Render"],
       galeri: [
         ["img/galeri/woxx-avm/2.webp", "Exterior view"],
@@ -427,64 +306,21 @@ window.PORTFOLYO = {
         ["img/galeri/woxx-avm/5.webp", "Exterior view"]
       ],
       aciklama: "A two-storey retail building with terraces and a cantilevered roof. Exterior visualisations of the shopfronts and the corner entrance." },
-    { id: "sumer-towers", kat: "mesleki", baslik: "Sümer Towers", alt: "Residential Towers", yil: "",
-      tur: "Residential / Mixed-use", konum: "", durum: "", etiketler: ["High-rise", "Retail podium", "Render"],
-      galeri: [
-        ["img/galeri/sumer-towers/2.webp", "Sunset view"],
-        ["img/galeri/sumer-towers/3.webp", "Exterior view"],
-        ["img/galeri/sumer-towers/4.webp", "Exterior view"],
-        ["img/galeri/sumer-towers/5.webp", "Night view"]
-      ],
-      aciklama: "Two residential towers above a commercial podium. Exterior visualisations at different times of day." },
-    { id: "vadi-residence", kat: "mesleki", baslik: "Vadi Residence", alt: "Residential Development", yil: "",
-      tur: "Residential", konum: "", durum: "", etiketler: ["Housing", "Landscape", "Render"],
-      galeri: [
-        ["img/galeri/vadi-residence/2.webp", "Exterior view"],
-        ["img/galeri/vadi-residence/3.webp", "Exterior view"],
-        ["img/galeri/vadi-residence/4.webp", "Exterior view"],
-        ["img/galeri/vadi-residence/5.webp", "Exterior view"],
-        ["img/galeri/vadi-residence/6.webp", "Pool"],
-        ["img/galeri/vadi-residence/7.webp", "Pool"],
-        ["img/galeri/vadi-residence/8.webp", "Exterior view"]
-      ],
-      aciklama: "A residential development of terraced blocks along a landscaped valley with water features. The visualisations show the blocks, the landscape and the pools." },
-    { id: "office-a-plus", kat: "mesleki", baslik: "Office A Plus", alt: "Office Tower", yil: "",
-      tur: "Office", konum: "", durum: "", etiketler: ["Office", "High-rise", "Render"],
-      galeri: [
-        ["img/galeri/office-a-plus/2.webp", "Exterior view"],
-        ["img/galeri/office-a-plus/3.webp", "Exterior view"],
-        ["img/galeri/office-a-plus/4.webp", "Exterior view"],
-        ["img/galeri/office-a-plus/5.webp", "Exterior view"],
-        ["img/galeri/office-a-plus/6.webp", "Exterior view"],
-        ["img/galeri/office-a-plus/7.webp", "Night view"],
-        ["img/galeri/office-a-plus/8.webp", "Entrance"]
-      ],
-      aciklama: "An office tower with stepped, curved floor plates and terraces. Exterior visualisations from street level and above." },
-    { id: "mahmuz-plaza", kat: "mesleki", baslik: "Mahmuz Plaza", alt: "Office Building", yil: "",
-      tur: "Office / Commercial", konum: "", durum: "", etiketler: ["Office", "Render"],
-      galeri: [
-        ["img/galeri/mahmuz-plaza/2.webp", "Exterior view"],
-        ["img/galeri/mahmuz-plaza/3.webp", "Exterior view"],
-        ["img/galeri/mahmuz-plaza/4.webp", "Exterior view"],
-        ["img/galeri/mahmuz-plaza/5.webp", "Aerial view"],
-        ["img/galeri/mahmuz-plaza/6.webp", "Aerial view"]
-      ],
-      aciklama: "A corner office building with a glazed ground floor. Evening and aerial visualisations." },
-    { id: "mega-metal", kat: "mesleki", baslik: "Mega Metal", alt: "Office Building", yil: "",
+    { id: "mega-metal", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Mega Metal", alt: "Office Building", yil: "",
       tur: "Office", konum: "", durum: "", etiketler: ["Office", "Render"],
       galeri: [
         ["img/galeri/mega-metal/2.webp", "Exterior view"],
         ["img/galeri/mega-metal/3.webp", "Exterior view"]
       ],
       aciklama: "An office building with a glazed façade and timber-clad upper floor. Exterior visualisations from the street." },
-    { id: "sf-house", kat: "mesleki", baslik: "S&F House", alt: "Residential Building", yil: "",
+    { id: "sf-house", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "S&F House", alt: "Residential Building", yil: "",
       tur: "Residential", konum: "", durum: "", etiketler: ["Housing", "Render"],
       galeri: [
         ["img/galeri/sf-house/2.webp", "Exterior view"],
         ["img/galeri/sf-house/3.webp", "Aerial view"]
       ],
       aciklama: "A mid-rise residential building with brick and dark metal façades. Street-level and aerial visualisations." },
-    { id: "proje-500", kat: "mesleki", baslik: "Villa", alt: "Private Residence", yil: "",
+    { id: "proje-500", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Villa", alt: "Private Residence", yil: "",
       tur: "Residential / Villa", konum: "", durum: "", etiketler: ["Villa", "Render"],
       galeri: [
         ["img/galeri/proje-500/2.webp", "Entrance"],
@@ -494,32 +330,6 @@ window.PORTFOLYO = {
         ["img/galeri/proje-500/6.webp", "Aerial view"]
       ],
       aciklama: "A private villa with a curved roof line, terraces and a landscaped garden. Exterior and aerial visualisations." },
-    { id: "gumruk", kat: "mesleki", baslik: "Customs Building", alt: "Public Building", yil: "",
-      tur: "Public", konum: "", durum: "", etiketler: ["Public", "Render"],
-      galeri: [
-        
-      ],
-      aciklama: "An exterior visualisation of a customs building." },
-    { id: "nikah-salonu", kat: "ic", baslik: "Melikgazi Wedding Hall", alt: "Interior Design", yil: "",
-      tur: "Interior / Public", konum: "Melikgazi, Kayseri", durum: "", etiketler: ["Interior", "Public", "Render"],
-      galeri: [
-        ["img/galeri/nikah-salonu/2.webp", "Interior"],
-        ["img/galeri/nikah-salonu/3.webp", "Interior"],
-        ["img/galeri/nikah-salonu/4.webp", "Interior"],
-        ["img/galeri/nikah-salonu/5.webp", "Interior"],
-        ["img/galeri/nikah-salonu/6.webp", "Interior"],
-        ["img/galeri/nikah-salonu/7.webp", "Interior"],
-        ["img/galeri/nikah-salonu/8.webp", "Interior"],
-        ["img/galeri/nikah-salonu/9.webp", "Corridor"]
-      ],
-      aciklama: "Interior design for a civil wedding hall in Melikgazi, Kayseri: waiting lounges with timber slats and a backlit ceiling, ceremony areas and circulation." },
-    { id: "el-doria", kat: "ic", baslik: "El-Doria Hotel", alt: "Hotel Lobby", yil: "",
-      tur: "Interior / Hospitality", konum: "", durum: "", etiketler: ["Interior", "Hotel", "Render"],
-      galeri: [
-        ["img/galeri/el-doria/2.webp", "Lobby"],
-        ["img/galeri/el-doria/3.webp", "Lobby"]
-      ],
-      aciklama: "Interior visualisations of a hotel lobby with marble floors, timber columns and lounge seating." },
     { id: "imece-ofis", kat: "ic", baslik: "İmece Office", alt: "Office Interior", yil: "",
       tur: "Interior / Office", konum: "", durum: "", etiketler: ["Interior", "Office", "Render"],
       galeri: [
@@ -528,13 +338,7 @@ window.PORTFOLYO = {
         ["img/galeri/imece-ofis/4.webp", "Meeting area"],
         ["img/galeri/imece-ofis/5.webp", "Reception"]
       ],
-      aciklama: "Interior design for an office: reception, waiting lounge and meeting areas." },
-    { id: "qatar-hotel", kat: "ic", baslik: "Qatar Hotel", alt: "Bathroom Design", yil: "",
-      tur: "Interior / Hospitality", konum: "Qatar", durum: "", etiketler: ["Interior", "Hotel", "Render"],
-      galeri: [
-        ["img/galeri/qatar-hotel/2.webp", "Bathroom"]
-      ],
-      aciklama: "Interior visualisations of a hotel bathroom with marble finishes and brass fittings." }
+      aciklama: "Interior design for an office: reception, waiting lounge and meeting areas." }
   ],
 
   sertifikalar: {
@@ -582,7 +386,7 @@ window.PORTFOLYO = {
     hepsi: "All", filtre: "Filter projects", proje: "projects", tek_proje: "project", belge: "certificates",
     detay: "View details", kapat: "Close ✕", onceki_proje: "← Previous project", sonraki_proje: "Next project →",
     buyut: "Enlarge ↗", gorsel: "image", onceki_gorsel: "Previous image", sonraki_gorsel: "Next image",
-    meta: { tur: "Type", yil: "Year", konum: "Location", durum: "Status" },
+    meta: { tur: "Type", yil: "Year", konum: "Location", durum: "Status", gorev: "My role" },
     belge_no: "Certificate no", dogrula: "Verify certificate ↗",
     iletisim: { eposta: "Email", telefon: "Phone", linkedin: "LinkedIn", konum: "Location", kopyala: "Copy", kopyalandi: "Copied" }
   }
