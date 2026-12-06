@@ -37,7 +37,7 @@ window.PORTFOLYO = {
 
   deneyim: [
     { tarih: "Mar 2023 – Present", guncel: true, rol: "Architect", yer: "İkon Proje · Kayseri",
-      not: "Site, base (massing) and façade modelling, presentations and revisions as part of the project team on residential, education, hospitality, commercial and public projects; ER-TEK Erciyes Technopark, İBB Municipal Service Building, Mat Vita villa complex; corporate design" },
+      not: "Site, base (massing) and façade modelling, presentations and revisions as part of the project team on residential, education, hospitality, commercial and public projects; İBB Municipal Service Building, Mat Vita villa complex, Hatay earthquake housing; corporate design" },
     { tarih: "Jan 2023 – Mar 2023", rol: "Architectural Intern", yer: "GAD · Istanbul",
       not: "Globa Balmumcu, Bodrum Bitez villa visualisation" },
     { tarih: "Jul 2022 – Sep 2022", rol: "Architectural Intern", yer: "İkon Proje · Kayseri",
@@ -79,30 +79,7 @@ window.PORTFOLYO = {
         ["img/galeri/degerlitas/10.webp", "Akdeğirmen"]
       ],
       aciklama: "Abstract markers were designed to mark the sites of the old mills in central Sivas and to recall the importance of water. The streams that once flowed have dried up and most of the mills have left no trace. The project draws attention to the spiritual and functional value of the mills, aiming to spark curiosity in future generations." },
-    { id: "ertek", kat: "mesleki", baslik: "ER-TEK", alt: "Erciyes Technopark · İkon Proje", yil: "2023",
-      tur: "Technopark / Office", konum: "Kayseri", durum: "Concept", etiketler: ["Site plan", "Massing", "Render"],
-      galeri: [
-        ["img/galeri/ertek/1.webp", "Office towers"],
-        ["img/galeri/ertek/2.webp", "Campus aerial view"],
-        ["img/galeri/ertek/3.webp", "Site plan"]
-      ],
-      aciklama: "A campus proposal for Erciyes Technopark made up of office towers, R&D buildings, office blocks and villa offices. Alongside the site plan and massing layout, exterior visualisations of the campus were produced." },
-    { id: "develi", kat: "mesleki", baslik: "Develi Urban Transformation", alt: "Urban Transformation · İkon Proje", yil: "2022",
-      tur: "Urban transformation", konum: "Develi, Kayseri", durum: "Concept", etiketler: ["Housing", "Floor plans", "Site plan"],
-      galeri: [
-        ["img/galeri/develi/1.webp", "Regional transport analysis"],
-        ["img/galeri/develi/2.webp", "Site analysis"],
-        ["img/galeri/develi/3.webp", "Project area"],
-        ["img/galeri/develi/4.webp", "Phasing and project area"],
-        "img/galeri/develi/5.webp",
-        ["img/galeri/develi/6.webp", "Site plan"],
-        ["img/galeri/develi/7.webp", "Massing diagram"],
-        ["img/galeri/develi/8.webp", "Typical floor plan"],
-        ["img/galeri/develi/9.webp", "Apartment plan"],
-        ["img/galeri/develi/10.webp", "Apartment plan"]
-      ],
-      aciklama: "An urban transformation project for Develi made up of 6- and 8-storey residential blocks. The work covered a regional transport analysis, phasing and project area studies, the site plan, massing diagrams, the typical floor plan and furnished apartment plans." },
-    { id: "ibb", kat: "mesleki", baslik: "İBB", alt: "Municipal Service Building · İkon Proje", yil: "2023",
+    { id: "ibb", kat: "mesleki", baslik: "Municipal Service Building", alt: "İBB · İkon Proje", yil: "2023",
       tur: "Public / Civic", konum: "Istanbul", durum: "Concept", etiketler: ["Public", "Floor diagrams", "Render"],
       galeri: [
         ["img/galeri/ibb/2.webp", "Exterior view"],
@@ -219,7 +196,7 @@ window.PORTFOLYO = {
         ["img/galeri/tema/21.webp", "Block F1 typical floor plan"]
       ],
       aciklama: "A residential development of mid-rise blocks arranged around a landscaped central garden. The work includes site analyses, the site key plan, ground and typical floor plans for several blocks, and day and night visualisations." },
-    { id: "hatay-bitisik", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Hatay Bitişik", alt: "Neighbourhood Renewal", yil: "",
+    { id: "hatay-bitisik", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Hatay Earthquake Housing", alt: "Bitişik Neighbourhood · Post-earthquake Housing", yil: "",
       tur: "Residential / Urban renewal", konum: "Hatay", durum: "", etiketler: ["Housing", "Earthquake recovery", "Floor plans"],
       galeri: [
         ["img/galeri/hatay-bitisik/2.webp", "Aerial view"],
@@ -246,7 +223,7 @@ window.PORTFOLYO = {
         ["img/galeri/hatay-bitisik/23.webp", "Block D typical floor plan"],
         ["img/galeri/hatay-bitisik/24.webp", "Block E typical floor plan"]
       ],
-      aciklama: "A housing project for the Bitişik neighbourhood in Hatay. The work includes location, land-use, topography and sun-and-wind analyses, typical floor plans for blocks A to E, and aerial and street-level visualisations." },
+      aciklama: "A post-earthquake housing project for the Bitişik neighbourhood in Hatay. The work includes location, land-use, topography and sun-and-wind analyses, typical floor plans for blocks A to E, and aerial and street-level visualisations." },
     { id: "ahievran", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ahievran", alt: "Residential and Commercial", yil: "",
       tur: "Mixed-use", konum: "", durum: "", etiketler: ["Housing", "Retail podium", "Render"],
       galeri: [
@@ -297,7 +274,7 @@ window.PORTFOLYO = {
         ["img/galeri/didim-hotel/7.webp", "Shopping arcade"]
       ],
       aciklama: "A low-rise resort hotel in Didim. The visualisations show the pool terraces, the entrance, the beachfront from the air and the shopping arcade." },
-    { id: "woxx-avm", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Woxx", alt: "Shopping Centre", yil: "",
+    { id: "woxx-avm", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Woxx AVM", alt: "Shopping Centre", yil: "",
       tur: "Commercial / Retail", konum: "", durum: "", etiketler: ["Retail", "Render"],
       galeri: [
         ["img/galeri/woxx-avm/2.webp", "Exterior view"],
@@ -320,7 +297,7 @@ window.PORTFOLYO = {
         ["img/galeri/sf-house/3.webp", "Aerial view"]
       ],
       aciklama: "A mid-rise residential building with brick and dark metal façades. Street-level and aerial visualisations." },
-    { id: "proje-500", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Villa", alt: "Private Residence", yil: "",
+    { id: "proje-500", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "M.S Villa", alt: "Private Residence", yil: "",
       tur: "Residential / Villa", konum: "", durum: "", etiketler: ["Villa", "Render"],
       galeri: [
         ["img/galeri/proje-500/2.webp", "Entrance"],
