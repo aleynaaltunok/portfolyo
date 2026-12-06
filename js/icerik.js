@@ -330,15 +330,15 @@ window.PORTFOLYO = {
         ["img/galeri/proje-500/6.webp", "Aerial view"]
       ],
       aciklama: "A private villa with a curved roof line, terraces and a landscaped garden. Exterior and aerial visualisations." },
-    { id: "imece-ofis", kat: "ic", baslik: "İmece Office", alt: "Office Interior", yil: "",
-      tur: "Interior / Office", konum: "", durum: "", etiketler: ["Interior", "Office", "Render"],
+    { id: "imece-ofis", kat: "ic", gorev: "Draft interior model and renders", baslik: "İmece Office", alt: "Office Interior", yil: "",
+      tur: "Interior / Office", konum: "", durum: "Realised", etiketler: ["Interior", "Office", "Render"],
       galeri: [
         ["img/galeri/imece-ofis/2.webp", "Reception"],
         ["img/galeri/imece-ofis/3.webp", "Lounge"],
         ["img/galeri/imece-ofis/4.webp", "Meeting area"],
         ["img/galeri/imece-ofis/5.webp", "Reception"]
       ],
-      aciklama: "Interior design for an office: reception, waiting lounge and meeting areas." }
+      aciklama: "Interior design for an office: reception, waiting lounge and meeting areas. I prepared the draft interior model and the renders, and the office was built one-to-one as visualised." }
   ],
 
   sertifikalar: {
