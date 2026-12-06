@@ -114,6 +114,14 @@ header.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 .g-arrow:hover { border-color: var(--accent); color: var(--accent); }
 .g-zoom, .g-count { position: absolute; bottom: 12px; font: 500 .75rem/1 var(--f-mono); padding: 7px 10px; border-radius: 8px; background: rgba(4, 22, 58, .72); color: #fff; text-decoration: none; backdrop-filter: blur(6px); }
 .g-zoom { right: 12px; } .g-count { left: 12px; max-width: calc(100% - 120px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Galeri grupları */
+.g-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 28px 0; }
+.g-chips button { font: 500 .78rem/1 var(--f-body); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.g-chips button span { color: var(--muted); font-family: var(--f-mono); margin-left: 2px; }
+.g-chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.g-chips button[aria-pressed="true"] span { color: inherit; opacity: .8; }
+.g-sep { flex: 0 0 auto; align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 .62rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); padding: 0 2px 0 6px; border-left: 1px solid var(--line); margin-left: 4px; }
+.g-strip .g-sep:first-child { border-left: 0; margin-left: 0; }
 /* Galeri şeridi */
 .g-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 28px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
 .g-strip button { flex: 0 0 auto; width: 112px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: var(--bg); cursor: pointer; opacity: .65; transition: opacity .2s, border-color .2s; }
@@ -219,6 +227,7 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .sheet dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .thumb .more { opacity: 1; transform: none; }
   .g-strip { padding: 8px 12px; }
+  .g-chips { padding: 10px 12px 0; }
   .g-strip button { width: 88px; }
   .g-arrow { width: 36px; height: 36px; }
 }
@@ -258,7 +267,9 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .card .meta, .card .sub, .card .info-print, .card .desc-print, .card .tags { flex: 0 0 auto; }
   .print-gal { display: grid; flex: 1 1 0; min-height: 0; margin-top: 4px; gap: 2.5mm;
     grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr)); grid-template-rows: repeat(var(--r, 1), minmax(0, 1fr)); }
+  .print-gal .pg { position: relative; margin: 0; min-height: 0; }
   .print-gal img { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #f3f6fb; border-radius: 4px; display: block; }
+  .print-gal figcaption { position: absolute; left: 4px; top: 4px; font: 600 .62rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: #fff; background: var(--accent); padding: 3px 6px; border-radius: 3px; }
   .about { grid-template-columns: 1fr 1fr; gap: 32px; }
   .certs { display: block; } .certs > * { margin-bottom: 16px; }
   .cert.feature .doc { max-width: 50%; }

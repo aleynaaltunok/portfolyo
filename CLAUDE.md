@@ -8,3 +8,6 @@
 - Tasarım değişikliği `css/site.css` içinde; PDF düzeni dosyanın sonundaki `@media print` bloğunda. Değişiklikten sonra `npm run pdf` ile PDF'i üretip sayfaları görsel olarak kontrol et (projeler sayfa ortasından bölünmemeli).
 - Yayın: `main` dalına push → `.github/workflows/yayinla.yml` PDF'i üretir ve GitHub Pages'e yükler. `portfolyo.pdf` repoya commit edilmez (.gitignore).
 - Kişisel iletişim bilgileri (telefon, e-posta) sitede herkese açık; kullanıcı istemedikçe yeni kişisel bilgi ekleme.
+
+- Galeri grupları (Renders, Site plan, Plans, Analysis, Concept graphics, Visuals) görsel adından otomatik bulunur (`js/site.js` → `grupBul`). Gerekirse öğeye 3. eleman yazılır: `["yol", "Ad", "plan"]`. Projede `varsayilan_grup` ve `kapak_grup` alanları da kullanılabilir.
+- Sunum paftalarından alınan görsellerde alttaki İkon Proje bilgi bandı kırpılmalı.

@@ -56,13 +56,44 @@
     }).join("");
 
   /* PDF için: projenin galeri görselleri, künyenin altında ızgara halinde (ekranda gizli) */
+  /* Görsel grupları: Renders, Site plan, Plans, Analysis, Concept graphics (ve kurumsal işler için Visuals).
+     Grup, görsel adından anlaşılır; istenirse galeri öğesine 3. eleman olarak yazılabilir: ["yol", "Ad", "plan"] */
+  var GRUP_SIRA = ["render", "gorsel", "vaziyet", "plan", "analiz", "konsept"];
+  function grupBul(p, ad, acik) {
+    if (acik) return acik;
+    var c = (ad || "").toLowerCase();
+    if (/site plan|site key plan|block layout|site axonometric/.test(c)) return "vaziyet";
+    if (/analys|context|map\b|landmark|transport|topograph|location|approach|sun and wind|land use|overview|parcel/.test(c)) return "analiz";
+    if (/diagram|massing|concept|sketch|function|axonometric|studies|users and|relationship/.test(c)) return "konsept";
+    if (/plan\b/.test(c)) return "plan";
+    return p.varsayilan_grup || (p.kat === "grafik" || p.id === "bim-metu" ? "gorsel" : "render");
+  }
+  function grupAdi(g) { return t("gruplar." + g, g); }
+  function ogeler(p) {
+    return (p.galeri || []).map(function (x, i) {
+      var o = Array.isArray(x) ? { src: x[0], ad: x[1] || "", g: x[2] } : { src: x, ad: "" };
+      o.g = grupBul(p, o.ad, o.g); o.i = i; return o;
+    });
+  }
+  function sirala(list) {
+    return list.slice().sort(function (a, b) { return (GRUP_SIRA.indexOf(a.g) - GRUP_SIRA.indexOf(b.g)) || (a.i - b.i); });
+  }
+  /* PDF için: projenin galeri görselleri, künyenin altında gruplar halinde (her grup yeni satırdan, ilk görselde grup etiketi) */
   function printGal(p) {
-    var g = (p.galeri || []).map(function (x) { return Array.isArray(x) ? x[0] : x; });
-    if (!g.length) return "";
-    var n = g.length, c = n <= 2 ? n : n <= 6 ? 3 : n <= 12 ? 4 : 5, r = Math.ceil(n / c);
-    return '<div class="print-gal" style="--c:' + c + ";--r:" + r + '">' + g.map(function (src) {
-      return '<img src="' + esc(kucuk(src)) + '" data-full="' + esc(src) + '" alt="" loading="lazy">';
-    }).join("") + "</div>";
+    var list = sirala(ogeler(p));
+    if (!list.length) return "";
+    var n = list.length, c = n <= 2 ? n : n <= 6 ? 3 : n <= 12 ? 4 : 5;
+    var cokGrup = list.some(function (o) { return o.g !== list[0].g; });
+    var html = "", col = 0, cells = 0;
+    list.forEach(function (o, k) {
+      var yeni = k === 0 || o.g !== list[k - 1].g;
+      if (yeni && cokGrup && col) { while (col < c) { html += '<i class="pg-fill"></i>'; col++; cells++; } col = 0; }
+      html += '<figure class="pg"><img src="' + esc(kucuk(o.src)) + '" data-full="' + esc(o.src) + '" alt="" loading="lazy">' +
+        (yeni && cokGrup ? "<figcaption>" + esc(grupAdi(o.g)) + "</figcaption>" : "") + "</figure>";
+      col = (col + 1) % c; cells++;
+    });
+    var r = Math.ceil(cells / c);
+    return '<div class="print-gal" style="--c:' + c + ";--r:" + r + '">' + html + "</div>";
   }
   /* Küçük önizleme (-k) yoksa büyük görsele dön */
   document.addEventListener("error", function (e) {
@@ -97,26 +128,33 @@
   function kucuk(src) { return src.replace(/\.(webp|jpe?g|png)$/i, "-k.$1"); }
   function showImg(i) {
     gi = (i + gList.length) % gList.length;
-    var src = gList[gi].src, ad = gList[gi].ad, p = shown[cur];
+    var o = gList[gi], src = o.src, ad = o.ad, p = shown[cur];
     $("m-stage").innerHTML = gorsel(src, p.baslik + (ad ? " — " + ad : " — " + t("gorsel", "image") + " " + (gi + 1)), true);
     $("g-zoom").href = src;
-    $("g-count").textContent = (gi + 1) + " / " + gList.length + (ad ? " · " + ad : "");
-    $("g-strip").querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-current", String(k === gi)); });
-    var act = $("g-strip").children[gi]; if (act) act.scrollIntoView({ block: "nearest", inline: "nearest" });
+    $("g-count").textContent = (gi + 1) + " / " + gList.length + " · " + grupAdi(o.g) + (ad && ad !== grupAdi(o.g) ? " — " + ad : "");
+    var btns = $("g-strip").querySelectorAll("button");
+    btns.forEach(function (b, k) { b.setAttribute("aria-current", String(k === gi)); });
+    $("g-chips").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.grp === o.g)); });
+    if (btns[gi]) btns[gi].scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   function fill(i) {
     cur = (i + shown.length) % shown.length;
     var p = shown[cur];
-    /* Galeri öğesi: "yol" ya da ["yol", "Görsel adı"] */
-    gList = [{ src: "img/" + p.id + ".webp", ad: "" }].concat((p.galeri || []).map(function (g) {
-      return Array.isArray(g) ? { src: g[0], ad: g[1] || "" } : { src: g, ad: "" };
-    }));
+    /* Kapak + galeri, gruplara göre sıralı */
+    var kapak = { src: "img/" + p.id + ".webp", ad: "", g: p.kapak_grup || grupBul(p, ""), i: -1, kapak: true };
+    gList = sirala([kapak].concat(ogeler(p)));
     var multi = gList.length > 1;
+    var gruplar = gList.map(function (o) { return o.g; }).filter(function (g, k, a) { return a.indexOf(g) === k; });
     $("g-prev").hidden = $("g-next").hidden = $("g-count").hidden = !multi;
     $("g-strip").hidden = !multi;
-    $("g-strip").innerHTML = multi ? gList.map(function (g, k) {
-      var t = k === 0 ? g.src : kucuk(g.src);
-      return '<button type="button" data-g="' + k + '" title="' + esc(g.ad) + '"><img src="' + esc(t) + '" data-full="' + esc(g.src) + '" alt="' + esc(g.ad) + '" loading="lazy"></button>';
+    $("g-chips").hidden = gruplar.length < 2;
+    $("g-chips").innerHTML = gruplar.map(function (g) {
+      var n = gList.filter(function (o) { return o.g === g; }).length;
+      return '<button type="button" data-grp="' + g + '">' + esc(grupAdi(g)) + " <span>" + n + "</span></button>";
+    }).join("");
+    $("g-strip").innerHTML = multi ? gList.map(function (o, k) {
+      var sep = gruplar.length > 1 && (k === 0 || o.g !== gList[k - 1].g) ? '<span class="g-sep">' + esc(grupAdi(o.g)) + "</span>" : "";
+      return sep + '<button type="button" data-g="' + k + '" title="' + esc(o.ad) + '"><img src="' + esc(o.kapak ? o.src : kucuk(o.src)) + '" data-full="' + esc(o.src) + '" alt="' + esc(o.ad) + '" loading="lazy"></button>';
     }).join("") : "";
     showImg(0);
     $("m-title").textContent = p.baslik;
@@ -127,6 +165,10 @@
       .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     $("sheet").scrollTop = 0;
   }
+  $("g-chips").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    for (var k = 0; k < gList.length; k++) if (gList[k].g === b.dataset.grp) { showImg(k); break; }
+  });
   /* Küçük önizleme (-k) yoksa büyük görsele dön */
   $("g-strip").addEventListener("error", function (e) {
     var t = e.target; if (t.tagName === "IMG" && t.dataset.full && t.getAttribute("src") !== t.dataset.full) t.src = t.dataset.full;

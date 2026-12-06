@@ -64,7 +64,7 @@ window.PORTFOLYO = {
         ["img/galeri/urbaniva/6.webp", "Floor plans"]
       ],
       aciklama: "A cultural and arts centre on the banks of the Kızılırmak that answers the city's need for a place to meet. The project starts from the metaphysics of settlement: settling in a place is read as a search for peace and an effort to rebuild one's world. A performance hall, an urban plaza, workshops, exhibition halls and a library were organised around analyses of the city's historical development and the river." },
-    { id: "degerlitas", kat: "akademik", baslik: "Precious Stone", alt: "The City's Water Memory: Mills", yil: "Project 4001",
+    { id: "degerlitas", kat: "akademik", varsayilan_grup: "konsept", kapak_grup: "analiz", baslik: "Precious Stone", alt: "The City's Water Memory: Mills", yil: "Project 4001",
       tur: "Urban memory", konum: "Sivas", durum: "Academic", etiketler: ["Analysis board", "Concept", "Illustration"],
       galeri: [
         ["img/galeri/degerlitas/1.webp", "Analysis board"],
@@ -204,7 +204,7 @@ window.PORTFOLYO = {
         ["img/galeri/guzelbahce/14.webp", "4+1 Type 1 — first floor plan"]
       ],
       aciklama: "A development of two-storey villas with private pools in Güzelbahçe, İzmir. The presentation covers the wider context analysis, the site plan, ground and first floor plans of the 4.5+1 and 4+1 villa types, and garden, street and aerial visualisations." },
-    { id: "ovacik", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ovacık Housing", alt: "Residential Tower · İkon Proje", yil: "2026",
+    { id: "ovacik", kat: "mesleki", kapak_grup: "konsept", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ovacık Housing", alt: "Residential Tower · İkon Proje", yil: "2026",
       tur: "Residential / High-rise", konum: "Ovacık, Keçiören, Ankara", durum: "", etiketler: ["Housing", "High-rise", "Apartment plans"],
       galeri: [
         ["img/galeri/ovacik/1.webp", "Concept sketch"],
@@ -457,6 +457,7 @@ window.PORTFOLYO = {
     hepsi: "All", filtre: "Filter projects", proje: "projects", tek_proje: "project", belge: "certificates",
     detay: "View details", kapat: "Close ✕", onceki_proje: "← Previous project", sonraki_proje: "Next project →",
     buyut: "Enlarge ↗", gorsel: "image", onceki_gorsel: "Previous image", sonraki_gorsel: "Next image",
+    gruplar: { render: "Renders", gorsel: "Visuals", vaziyet: "Site plan", plan: "Plans", analiz: "Analysis", konsept: "Concept graphics" },
     meta: { tur: "Type", yil: "Year", konum: "Location", durum: "Status", gorev: "My role" },
     belge_no: "Certificate no", dogrula: "Verify certificate ↗",
     iletisim: { eposta: "Email", telefon: "Phone", linkedin: "LinkedIn", konum: "Location", kopyala: "Copy", kopyalandi: "Copied" }
