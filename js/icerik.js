@@ -299,7 +299,7 @@ window.PORTFOLYO = {
         ["img/galeri/hatay-bitisik/24.webp", "Block E typical floor plan"]
       ],
       aciklama: "A post-earthquake housing project for the Bitişik neighbourhood in Hatay. The work includes location, land-use, topography and sun-and-wind analyses, typical floor plans for blocks A to E, and aerial and street-level visualisations." },
-    { id: "ahievran", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ahievran Kaktown", alt: "Residential and Commercial · İkon Proje", yil: "",
+    { id: "ahievran", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ahievran Kaytown", alt: "Residential and Commercial · İkon Proje", yil: "",
       tur: "Mixed-use", konum: "", durum: "", etiketler: ["Housing", "Retail podium", "Render"],
       galeri: [
         ["img/galeri/ahievran/2.webp", "Exterior view"],
