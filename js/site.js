@@ -185,7 +185,13 @@
   }
   if (S.diger && S.diger.length) {
     n += S.diger.length;
-    html += '<div class="mini">' + S.diger.map(function (c) {
+    var tamKart = S.diger.filter(function (c) { return c.gorsel; }), kucukKart = S.diger.filter(function (c) { return !c.gorsel; });
+    html += tamKart.map(function (c) {
+      return '<article class="cert"><span class="issuer">' + esc(c.veren) + "</span><h3>" + esc(c.baslik) + "</h3><p>" + esc(c.not) + "</p>" +
+        '<div class="doc doc-wide">' + gorsel(c.gorsel, c.baslik) + "</div>" +
+        (c.belge_no ? '<span class="code">' + esc(t("belge_no", "Certificate no")) + ": " + esc(c.belge_no) + "</span>" : "") + "</article>";
+    }).join("");
+    if (kucukKart.length) html += '<div class="mini">' + kucukKart.map(function (c) {
       return '<article class="cert"><span class="issuer">' + esc(c.veren) + "</span><h3>" + esc(c.baslik) + "</h3><p>" + esc(c.not) + "</p></article>";
     }).join("") + "</div>";
   }
@@ -193,9 +199,17 @@
   $("s-sayi").textContent = n + " " + t("belge", "certificates");
 
   /* --- Yazılımlar --- */
-  /* Sadece yazılım adları (etiket olarak); eski [ad, seviye, %] biçimi de okunur */
-  $("soft").innerHTML = D.yazilimlar.map(function (y) {
-    return "<li>" + esc(Array.isArray(y) ? y[0] : y) + "</li>";
+  /* Yazılımlar: grup kartları, her grubun kendi çizgi ikonu (logo değil) */
+  var IKON = {
+    bim: '<path d="M4 9l8-5 8 5v6l-8 5-8-5z"/><path d="M4 9l8 5 8-5M12 14v6"/>',
+    model: '<path d="M3 21l7-14 4 6 2-3 5 11z"/><circle cx="17" cy="6" r="2"/>',
+    render: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+    grafik: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>'
+  };
+  $("soft").innerHTML = D.yazilimlar.map(function (g) {
+    if (typeof g === "string" || Array.isArray(g)) return '<li class="sw-card"><ul><li>' + esc(Array.isArray(g) ? g[0] : g) + "</li></ul></li>";
+    return '<li class="sw-card"><svg viewBox="0 0 24 24" aria-hidden="true">' + (IKON[g.ikon] || IKON.bim) + "</svg>" +
+      '<span class="sw-grup">' + esc(g.grup) + "</span><ul>" + g.liste.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></li>";
   }).join("");
 
   /* --- İletişim --- */

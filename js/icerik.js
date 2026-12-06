@@ -37,7 +37,7 @@ window.PORTFOLYO = {
 
   deneyim: [
     { tarih: "Mar 2023 – Present", guncel: true, rol: "Architect", yer: "İkon Proje · Kayseri",
-      not: "Site, base (massing) and façade modelling, presentations and revisions as part of the project team on residential, education, hospitality, commercial and public projects; İBB Municipal Service Building, Mat Vita villa complex, Hatay earthquake housing; corporate design" },
+      not: "Site, base (massing) and façade modelling, presentations and revisions as part of the project team on residential, education, hospitality, commercial and public projects; İBB Municipal Service Building, Mat Vita villa complex, Hatay earthquake housing; corporate design, social media, website, office portfolio and exhibition stand design" },
     { tarih: "Jan 2023 – Mar 2023", rol: "Architectural Intern", yer: "GAD · Istanbul",
       not: "Globa Balmumcu, Bodrum Bitez villa visualisation" },
     { tarih: "Jul 2022 – Sep 2022", rol: "Architectural Intern", yer: "İkon Proje · Kayseri",
@@ -139,8 +139,8 @@ window.PORTFOLYO = {
         ["img/galeri/kucukcalik/5.webp", "Perspective"]
       ],
       aciklama: "A social life centre organised around a public square that opens onto the surrounding urban fabric. The work covered site analysis, massing and function diagrams, the site plan, and collage-style perspectives and street elevations." },
-    { id: "ikon", kat: "grafik", baslik: "İkon Proje Corporate", alt: "Corporate Design · İkon Proje", yil: "2024",
-      tur: "Corporate design", konum: "İkon Proje", durum: "Realised", etiketler: ["Calendar", "Project catalogue", "ID card"],
+    { id: "ikon", kat: "grafik", baslik: "İkon Proje Corporate", alt: "Corporate Design & Communication · İkon Proje", yil: "2024",
+      tur: "Corporate design", konum: "İkon Proje", durum: "Realised", gorev: "Corporate design, social media, website design and editing, office portfolio preparation and printing, exhibition stand design", etiketler: ["Catalogues", "Social media", "Website", "Exhibition stands", "Print"],
       galeri: [
         ["img/galeri/ikon/1.webp", "Project catalogues"],
         ["img/galeri/ikon/2.webp", "Project catalogues"],
@@ -156,7 +156,7 @@ window.PORTFOLYO = {
         ["img/galeri/ikon/12.webp", "Daily planner"],
         ["img/galeri/ikon/13.webp", "Daily planner"]
       ],
-      aciklama: "For İkon Proje I designed the 2024 desk calendar, catalogues presenting the office's projects (İYTE B2 R&D Centre, Bornova Teachers' House, Develi Urban Transformation and others), the staff ID card and a daily planner." },
+      aciklama: "Alongside architectural work, I handle İkon Proje's corporate design and communication: the 2024 desk calendar, catalogues presenting the office's projects (İYTE B2 R&D Centre, Bornova Teachers' House, Develi Urban Transformation and others), the staff ID card and daily planner, social media designs, building and editing the office website, preparing and printing the office portfolio, and exhibition stand designs." },
     { id: "bitez", kat: "mesleki", baslik: "Bodrum Bitez", alt: "Villa · GAD", yil: "2023",
       tur: "Residential / Villa", konum: "Bitez, Bodrum", durum: "Visualisation", etiketler: ["Plan render", "Villa"],
       galeri: [
@@ -344,13 +344,20 @@ window.PORTFOLYO = {
       puanlar: [["Listening", 50], ["Reading", 56], ["Speaking", 71], ["Writing", 45]]
     },
     diger: [
-      { veren: "Autodesk", baslik: "Autodesk Certified", not: "Autodesk software certification" },
+      { veren: "Autodesk Authorized Training Center · METU MATPUM", baslik: "Building Information Modelling — Navisworks Manage 2024",
+        not: "Certificate of completion · 24 January 2024 · 17–24 hours", gorsel: "img/autodesk-navisworks.webp",
+        belge_no: "EM304283097741725377063" },
       { veren: "Training", baslik: "Design Thinking", not: "Design thinking training" }
     ]
   },
 
-  /* Yazılımlar: sadece ad, seviye yazılmaz. Sıra sitede aynen kullanılır. */
-  yazilimlar: ["Revit", "AutoCAD", "SketchUp", "Rhino", "D5 Render", "Lumion", "V-Ray", "Navisworks", "Adobe (Ps, Ai, Id)", "Affinity", "Word"],
+  /* Yazılımlar: gruplar halinde, seviye yazılmaz. ikon: bim | model | render | grafik */
+  yazilimlar: [
+    { grup: "BIM & Coordination", ikon: "bim", liste: ["Revit", "Navisworks"] },
+    { grup: "CAD & 3D Modelling", ikon: "model", liste: ["AutoCAD", "SketchUp", "Rhino"] },
+    { grup: "Visualisation", ikon: "render", liste: ["D5 Render", "Lumion", "V-Ray"] },
+    { grup: "Graphic & Office", ikon: "grafik", liste: ["Adobe (Ps, Ai, Id)", "Affinity", "Word"] }
+  ],
 
   iletisim: {
     baslik: "", /* boş bırakılırsa başlık görünmez */

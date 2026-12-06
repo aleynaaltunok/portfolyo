@@ -167,7 +167,17 @@ header.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 .overall span { color: var(--muted); font-size: .9rem; }
 .mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
-/* Yazılımlar */
+/* Yazılımlar: grup kartları */
+.sw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sw-card { position: relative; border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: var(--paper); overflow: hidden; transition: border-color .3s, box-shadow .3s, transform .3s; }
+.sw-card::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(var(--glow), transparent 70%); pointer-events: none; }
+.sw-card:hover { border-color: var(--accent); box-shadow: 0 10px 30px var(--glow); transform: translateY(-3px); }
+.sw-card svg { width: 40px; height: 40px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; padding: 8px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 10%, transparent); box-sizing: content-box; }
+.sw-grup { display: block; margin: 16px 0 10px; font: 500 .72rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.sw-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sw-card ul li { font: 600 1.25rem/1.25 var(--f-display); letter-spacing: -.01em; }
+.cert .doc.doc-wide { aspect-ratio: 1753 / 1240; }
+.certs .mini { grid-column: 1 / -1; }
 .soft-pills { gap: 10px; }
 .soft-pills li { font-size: 1rem; font-weight: 600; padding: 10px 18px; background: var(--paper); }
 .sec:not(.alt) .soft-pills li { background: var(--paper); }
@@ -199,6 +209,9 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .grid, .about, .soft, .certs, .mini { grid-template-columns: 1fr; gap: 28px; }
+  .sw { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sw-card { padding: 16px; }
+  .sw-card ul li { font-size: 1.05rem; }
   .cert.feature { grid-row: auto; }
   .sec .wrap { padding-block: 44px; }
   .xp li { grid-template-columns: 1fr; gap: 2px; }
@@ -255,7 +268,11 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   #hakkimda { break-before: page; }
   #sertifikalar { break-before: page; }
   #yazilimlar { margin-top: 32px; break-inside: avoid; }
-  .xp li, .cert, .soft li { break-inside: avoid; }
+  .xp li, .cert, .soft li, .sw-card { break-inside: avoid; }
+  .sw { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px; }
+  .sw-card { padding: 14px; } .sw-card::after { display: none; }
+  .sw-card ul li { font-size: 1.05rem; }
+  .cert .doc.doc-wide { max-width: 50%; }
   .contact { background: none; color: var(--ink); margin-top: 32px; border-top: 2px solid var(--accent); }
   .contact .wrap { padding-block: 20px 0; gap: 16px; }
   .contact h2 { font-size: 2rem; }
