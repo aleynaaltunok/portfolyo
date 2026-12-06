@@ -79,6 +79,17 @@ window.PORTFOLYO = {
         ["img/galeri/degerlitas/10.webp", "Akdeğirmen"]
       ],
       aciklama: "Abstract markers were designed to mark the sites of the old mills in central Sivas and to recall the importance of water. The streams that once flowed have dried up and most of the mills have left no trace. The project draws attention to the spiritual and functional value of the mills, aiming to spark curiosity in future generations." },
+    { id: "bim-metu", kat: "akademik", baslik: "BIM-Based Project Delivery", alt: "METU BIM Specialist Certificate Programme", yil: "2023–2024",
+      tur: "BIM coordination", konum: "METU Continuing Education Centre", durum: "Certified",
+      gorev: "Individual certification project: modelling, model federation, clash detection, quantity take-off and 4D simulation",
+      etiketler: ["Revit", "Navisworks", "Clash detection", "4D", "Quantity take-off"],
+      galeri: [
+        ["img/galeri/bim-metu/2.webp", "Clash located in Revit via Navisworks SwitchBack"],
+        ["img/galeri/bim-metu/3.webp", "Clash resolved in the Revit model"],
+        ["img/galeri/bim-metu/4.webp", "Delivery list"],
+        ["img/galeri/bim-metu/5.webp", "METU BIM Specialist certificate"]
+      ],
+      aciklama: "The final project of METU's BIM Specialist certificate programme. Architectural, structural, HVAC and plumbing models were built from scratch in Revit, each linked to the architectural model, with disconnect issues resolved in the HVAC and plumbing systems. The models were federated in Navisworks (Revit models as NWC, the structural model as IFC) and clashes between structure and HVAC were detected; a selected clash was located in Revit through Navisworks SwitchBack and resolved. A quantity take-off with calculated cost parameters was prepared for the Level 1 beams (concrete in m³, plaster in m²) using 2023 unit prices, and a 4D construction simulation of the structural model was produced with TimeLiner." },
     { id: "ibb", kat: "mesleki", baslik: "Municipal Service Building", alt: "İBB · İkon Proje", yil: "2023",
       tur: "Public / Civic", konum: "Istanbul", durum: "Concept", etiketler: ["Public", "Floor diagrams", "Render"],
       galeri: [
