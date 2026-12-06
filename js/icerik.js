@@ -165,7 +165,7 @@ window.PORTFOLYO = {
       ],
       aciklama: "For GAD, I produced coloured, furnished plan visualisations of the basement and ground floors of a villa in Bitez, Bodrum, complete with room schedules and area calculations." },
     /* --- 6 Aralık 2026: PROJELER klasöründen eklenenler. "gorev": projedeki görevim (pencerede "My role" olarak görünür) --- */
-    { id: "kayseri-station", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Kayseri Station", alt: "Residential Development", yil: "",
+    { id: "kayseri-station", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Kayseri Station", alt: "Residential Development · İkon Proje", yil: "",
       tur: "Residential / Mixed-use", konum: "Kayseri", durum: "", etiketler: ["Housing", "Landscape", "Apartment plans"],
       galeri: [
         ["img/galeri/kayseri-station/2.webp", "Exterior view"],
@@ -182,7 +182,7 @@ window.PORTFOLYO = {
         ["img/galeri/kayseri-station/13.webp", "Block M apartment plan"]
       ],
       aciklama: "A residential development in Kayseri with mid-rise blocks around landscaped courtyards. The work includes street-level, courtyard and aerial visualisations, and furnished apartment plans for blocks K, L and M." },
-    { id: "tema", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "TEMA", alt: "Residential Development", yil: "",
+    { id: "tema", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "TEMA", alt: "Residential Development · İkon Proje", yil: "",
       tur: "Residential", konum: "", durum: "", etiketler: ["Housing", "Site plan", "Floor plans"],
       galeri: [
         ["img/galeri/tema/2.webp", "Exterior view"],
@@ -207,7 +207,7 @@ window.PORTFOLYO = {
         ["img/galeri/tema/21.webp", "Block F1 typical floor plan"]
       ],
       aciklama: "A residential development of mid-rise blocks arranged around a landscaped central garden. The work includes site analyses, the site key plan, ground and typical floor plans for several blocks, and day and night visualisations." },
-    { id: "hatay-bitisik", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Hatay Earthquake Housing", alt: "Bitişik Neighbourhood · Post-earthquake Housing", yil: "",
+    { id: "hatay-bitisik", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Hatay Earthquake Housing", alt: "Bitişik Neighbourhood · Post-earthquake Housing · İkon Proje", yil: "",
       tur: "Residential / Urban renewal", konum: "Hatay", durum: "", etiketler: ["Housing", "Earthquake recovery", "Floor plans"],
       galeri: [
         ["img/galeri/hatay-bitisik/2.webp", "Aerial view"],
@@ -235,7 +235,7 @@ window.PORTFOLYO = {
         ["img/galeri/hatay-bitisik/24.webp", "Block E typical floor plan"]
       ],
       aciklama: "A post-earthquake housing project for the Bitişik neighbourhood in Hatay. The work includes location, land-use, topography and sun-and-wind analyses, typical floor plans for blocks A to E, and aerial and street-level visualisations." },
-    { id: "ahievran", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ahievran", alt: "Residential and Commercial", yil: "",
+    { id: "ahievran", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ahievran Kaktown", alt: "Residential and Commercial · İkon Proje", yil: "",
       tur: "Mixed-use", konum: "", durum: "", etiketler: ["Housing", "Retail podium", "Render"],
       galeri: [
         ["img/galeri/ahievran/2.webp", "Exterior view"],
@@ -249,7 +249,7 @@ window.PORTFOLYO = {
         ["img/galeri/ahievran/10.webp", "Exterior view"]
       ],
       aciklama: "A mixed-use development of residential blocks above a continuous retail podium. The visualisations show the shopfronts, the podium terraces, the pool and the development from the air." },
-    { id: "derince", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Derince Barrier-Free Living Centre", alt: "Social Facility", yil: "",
+    { id: "derince", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Derince Barrier-Free Living Centre", alt: "Social Facility · İkon Proje", yil: "",
       tur: "Public / Social", konum: "Derince, Kocaeli", durum: "", etiketler: ["Public", "Accessibility", "Render"],
       galeri: [
         ["img/galeri/derince/2.webp", "Aerial view"],
@@ -260,7 +260,7 @@ window.PORTFOLYO = {
         ["img/galeri/derince/7.webp", "Exterior view"]
       ],
       aciklama: "A barrier-free living centre in Derince, Kocaeli. The visualisations show the building from the air, its entrances and landscaped approach." },
-    { id: "kecioren-anaokulu", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Keçiören Kindergarten", alt: "Education", yil: "",
+    { id: "kecioren-anaokulu", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Keçiören Kindergarten", alt: "Education · İkon Proje", yil: "",
       tur: "Education", konum: "Keçiören, Ankara", durum: "", etiketler: ["School", "Kindergarten", "Render"],
       galeri: [
         ["img/galeri/kecioren-anaokulu/2.webp", "Entrance"],
@@ -274,7 +274,7 @@ window.PORTFOLYO = {
         ["img/galeri/kecioren-anaokulu/10.webp", "Site plan"]
       ],
       aciklama: "A kindergarten in Keçiören, Ankara, with a colourful façade and play areas. The visualisations show the building at street level, the playground and the site from the air." },
-    { id: "didim-hotel", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Didim Hotel", alt: "Resort Hotel", yil: "",
+    { id: "didim-hotel", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Didim Hotel", alt: "Resort Hotel · İkon Proje", yil: "",
       tur: "Hospitality", konum: "Didim", durum: "", etiketler: ["Hotel", "Resort", "Render"],
       galeri: [
         ["img/galeri/didim-hotel/2.webp", "Entrance"],
@@ -285,7 +285,7 @@ window.PORTFOLYO = {
         ["img/galeri/didim-hotel/7.webp", "Shopping arcade"]
       ],
       aciklama: "A low-rise resort hotel in Didim. The visualisations show the pool terraces, the entrance, the beachfront from the air and the shopping arcade." },
-    { id: "woxx-avm", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Woxx AVM", alt: "Shopping Centre", yil: "",
+    { id: "woxx-avm", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Woxx AVM", alt: "Shopping Centre · İkon Proje", yil: "",
       tur: "Commercial / Retail", konum: "", durum: "", etiketler: ["Retail", "Render"],
       galeri: [
         ["img/galeri/woxx-avm/2.webp", "Exterior view"],
@@ -294,21 +294,21 @@ window.PORTFOLYO = {
         ["img/galeri/woxx-avm/5.webp", "Exterior view"]
       ],
       aciklama: "A two-storey retail building with terraces and a cantilevered roof. Exterior visualisations of the shopfronts and the corner entrance." },
-    { id: "mega-metal", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Mega Metal", alt: "Office Building", yil: "",
+    { id: "mega-metal", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Mega Metal", alt: "Office Building · İkon Proje", yil: "",
       tur: "Office", konum: "", durum: "", etiketler: ["Office", "Render"],
       galeri: [
         ["img/galeri/mega-metal/2.webp", "Exterior view"],
         ["img/galeri/mega-metal/3.webp", "Exterior view"]
       ],
       aciklama: "An office building with a glazed façade and timber-clad upper floor. Exterior visualisations from the street." },
-    { id: "sf-house", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "S&F House", alt: "Residential Building", yil: "",
+    { id: "sf-house", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "S&F House", alt: "Residential Building · İkon Proje", yil: "",
       tur: "Residential", konum: "", durum: "", etiketler: ["Housing", "Render"],
       galeri: [
         ["img/galeri/sf-house/2.webp", "Exterior view"],
         ["img/galeri/sf-house/3.webp", "Aerial view"]
       ],
       aciklama: "A mid-rise residential building with brick and dark metal façades. Street-level and aerial visualisations." },
-    { id: "proje-500", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "M.S Villa", alt: "Private Residence", yil: "",
+    { id: "proje-500", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "M.S Villa", alt: "Private Residence · İkon Proje", yil: "",
       tur: "Residential / Villa", konum: "", durum: "", etiketler: ["Villa", "Render"],
       galeri: [
         ["img/galeri/proje-500/2.webp", "Entrance"],
@@ -318,7 +318,7 @@ window.PORTFOLYO = {
         ["img/galeri/proje-500/6.webp", "Aerial view"]
       ],
       aciklama: "A private villa with a curved roof line, terraces and a landscaped garden. Exterior and aerial visualisations." },
-    { id: "imece-ofis", kat: "ic", gorev: "Draft interior model and renders", baslik: "İmece Office", alt: "Office Interior", yil: "",
+    { id: "imece-ofis", kat: "ic", gorev: "Draft interior model and renders", baslik: "İmece Office", alt: "Office Interior · İkon Proje", yil: "",
       tur: "Interior / Office", konum: "", durum: "Realised", etiketler: ["Interior", "Office", "Render"],
       galeri: [
         ["img/galeri/imece-ofis/2.webp", "Reception"],
