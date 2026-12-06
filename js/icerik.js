@@ -154,7 +154,9 @@ window.PORTFOLYO = {
         ["img/galeri/ikon/10.webp", "Staff ID card"],
         ["img/galeri/ikon/11.webp", "Staff ID card"],
         ["img/galeri/ikon/12.webp", "Daily planner"],
-        ["img/galeri/ikon/13.webp", "Daily planner"]
+        ["img/galeri/ikon/13.webp", "Daily planner"],
+        ["img/galeri/ikon/14.webp", "Printed project portfolios"],
+        ["img/galeri/ikon/15.webp", "Exhibition stand design"]
       ],
       aciklama: "Alongside architectural work, I handle İkon Proje's corporate design and communication: the 2024 desk calendar, catalogues presenting the office's projects (İYTE B2 R&D Centre, Bornova Teachers' House, Develi Urban Transformation and others), the staff ID card and daily planner, social media designs, building and editing the office website, preparing and printing the office portfolio, and exhibition stand designs." },
     { id: "bitez", kat: "mesleki", baslik: "Bodrum Bitez", alt: "Villa · GAD", yil: "2023",
@@ -165,6 +167,68 @@ window.PORTFOLYO = {
       ],
       aciklama: "For GAD, I produced coloured, furnished plan visualisations of the basement and ground floors of a villa in Bitez, Bodrum, complete with room schedules and area calculations." },
     /* --- 6 Aralık 2026: PROJELER klasöründen eklenenler. "gorev": projedeki görevim (pencerede "My role" olarak görünür) --- */
+    { id: "hom38", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "HOM38", alt: "Commercial Centre · İkon Proje", yil: "2026",
+      tur: "Commercial / Mixed-use", konum: "", durum: "", etiketler: ["Commercial", "Night views", "Render"],
+      galeri: [
+        ["img/galeri/hom38/1.webp", "Exterior view"],
+        ["img/galeri/hom38/2.webp", "Street view at night"],
+        ["img/galeri/hom38/3.webp", "Street view at night"],
+        ["img/galeri/hom38/4.webp", "Main entrance"],
+        ["img/galeri/hom38/5.webp", "Aerial view"],
+        ["img/galeri/hom38/6.webp", "Canopy and plaza"],
+        ["img/galeri/hom38/7.webp", "Terraces"],
+        ["img/galeri/hom38/8.webp", "Exterior view"],
+        ["img/galeri/hom38/9.webp", "Main entrance"],
+        ["img/galeri/hom38/10.webp", "Canopy and plaza"],
+        ["img/galeri/hom38/11.webp", "Canopy detail"],
+        ["img/galeri/hom38/12.webp", "Arcade"],
+        ["img/galeri/hom38/13.webp", "Aerial view"]
+      ],
+      aciklama: "A commercial centre organised around a plaza beneath a tree-like lattice canopy, with terraced restaurants and shops on several levels. The presentation includes street-level and aerial night views and close-ups of the canopy and arcades." },
+    { id: "guzelbahce", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Güzelbahçe Villas", alt: "Villa Development · İkon Proje", yil: "2026",
+      tur: "Residential / Villa", konum: "Güzelbahçe, İzmir", durum: "", etiketler: ["Villa", "Site plan", "Floor plans"],
+      galeri: [
+        ["img/galeri/guzelbahce/1.webp", "Garden view"],
+        ["img/galeri/guzelbahce/2.webp", "Pool terrace"],
+        ["img/galeri/guzelbahce/3.webp", "Street view"],
+        ["img/galeri/guzelbahce/4.webp", "Street view"],
+        ["img/galeri/guzelbahce/5.webp", "Street view"],
+        ["img/galeri/guzelbahce/6.webp", "Aerial view"],
+        ["img/galeri/guzelbahce/7.webp", "Aerial view"],
+        ["img/galeri/guzelbahce/8.webp", "Aerial view"],
+        ["img/galeri/guzelbahce/9.webp", "Wider context analysis"],
+        ["img/galeri/guzelbahce/10.webp", "Site plan"],
+        ["img/galeri/guzelbahce/11.webp", "4.5+1 Type 1 — ground floor plan"],
+        ["img/galeri/guzelbahce/12.webp", "4.5+1 Type 1 — first floor plan"],
+        ["img/galeri/guzelbahce/13.webp", "4+1 Type 1 — ground floor plan"],
+        ["img/galeri/guzelbahce/14.webp", "4+1 Type 1 — first floor plan"]
+      ],
+      aciklama: "A development of two-storey villas with private pools in Güzelbahçe, İzmir. The presentation covers the wider context analysis, the site plan, ground and first floor plans of the 4.5+1 and 4+1 villa types, and garden, street and aerial visualisations." },
+    { id: "ovacik", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Ovacık Housing", alt: "Residential Tower · İkon Proje", yil: "2026",
+      tur: "Residential / High-rise", konum: "Ovacık, Keçiören, Ankara", durum: "", etiketler: ["Housing", "High-rise", "Apartment plans"],
+      galeri: [
+        ["img/galeri/ovacik/1.webp", "Concept sketch"],
+        ["img/galeri/ovacik/2.webp", "Parcel and site photos"],
+        ["img/galeri/ovacik/3.webp", "Close context analysis"],
+        ["img/galeri/ovacik/4.webp", "Typical floor plan"],
+        ["img/galeri/ovacik/5.webp", "4+1 Type 1 apartment plan"],
+        ["img/galeri/ovacik/6.webp", "4+1 Type 2 apartment plan"],
+        ["img/galeri/ovacik/7.webp", "4+1 Type 2 apartment plan (alternative balcony)"]
+      ],
+      aciklama: "A residential tower (ground floor + 14 storeys) on a 4,154 m² parcel in Ovacık, Keçiören, Ankara. The presentation covers the parcel information and site photos, the close context analysis, the massing study, the typical floor plan and furnished 4+1 apartment types." },
+    { id: "kumslife", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Kumslife", alt: "Mass Housing Project · İkon Proje", yil: "",
+      tur: "Residential / Mass housing", konum: "", durum: "", etiketler: ["Housing", "Landscape", "Render"],
+      galeri: [
+        ["img/galeri/kumslife/1.webp", "Central garden and social facility"],
+        ["img/galeri/kumslife/2.webp", "Sports courts and blocks"]
+      ],
+      aciklama: "A mass housing project of mid- and high-rise residential blocks with a retail frontage, arranged around a landscaped central garden with a social facility, pools, playgrounds and sports courts." },
+    { id: "syria-masterplan", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Syria Masterplan", alt: "Masterplan · İkon Proje", yil: "",
+      tur: "Urban design / Masterplan", konum: "Syria", durum: "", etiketler: ["Masterplan", "Housing", "Urban design"],
+      galeri: [
+        ["img/galeri/syria-masterplan/1.webp", "Alternative 2"]
+      ],
+      aciklama: "A residential masterplan for Syria developed in two alternatives (the first shown as a night view): a grid of perimeter blocks around courtyards with a central mosque and boulevards, and a layout of residential towers and mid-rise blocks around public facilities." },
     { id: "kayseri-station", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Kayseri Station", alt: "Residential Development · İkon Proje", yil: "",
       tur: "Residential / Mixed-use", konum: "Kayseri", durum: "", etiketler: ["Housing", "Landscape", "Apartment plans"],
       galeri: [
@@ -277,14 +341,26 @@ window.PORTFOLYO = {
     { id: "didim-hotel", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Didim Hotel", alt: "Resort Hotel · İkon Proje", yil: "",
       tur: "Hospitality", konum: "Didim", durum: "", etiketler: ["Hotel", "Resort", "Render"],
       galeri: [
-        ["img/galeri/didim-hotel/2.webp", "Entrance"],
-        ["img/galeri/didim-hotel/3.webp", "Pool"],
+        ["img/galeri/didim-hotel/1.webp", "Aerial view"],
+        ["img/galeri/didim-hotel/2.webp", "Aerial view"],
+        ["img/galeri/didim-hotel/3.webp", "Aerial view"],
         ["img/galeri/didim-hotel/4.webp", "Aerial view"],
-        ["img/galeri/didim-hotel/5.webp", "Terrace"],
-        ["img/galeri/didim-hotel/6.webp", "Exterior view"],
-        ["img/galeri/didim-hotel/7.webp", "Shopping arcade"]
+        ["img/galeri/didim-hotel/5.webp", "Pool terrace"],
+        ["img/galeri/didim-hotel/6.webp", "Entrance"],
+        ["img/galeri/didim-hotel/7.webp", "Lounge terrace"],
+        ["img/galeri/didim-hotel/8.webp", "Shops and parking"],
+        ["img/galeri/didim-hotel/9.webp", "Street view"],
+        ["img/galeri/didim-hotel/10.webp", "Pool and sea view"],
+        ["img/galeri/didim-hotel/11.webp", "Shopping arcade"],
+        ["img/galeri/didim-hotel/12.webp", "Location and transport analysis"],
+        ["img/galeri/didim-hotel/13.webp", "Site analysis"],
+        ["img/galeri/didim-hotel/14.webp", "Massing analysis"],
+        ["img/galeri/didim-hotel/15.webp", "Function diagram"],
+        ["img/galeri/didim-hotel/16.webp", "Basement floor plan"],
+        ["img/galeri/didim-hotel/17.webp", "Ground floor plan"],
+        ["img/galeri/didim-hotel/18.webp", "First floor plan"]
       ],
-      aciklama: "A low-rise resort hotel in Didim. The visualisations show the pool terraces, the entrance, the beachfront from the air and the shopping arcade." },
+      aciklama: "A resort hotel and social facility in Didim with a shopping arcade along the street. The presentation covers location, site and massing analyses, function diagrams, basement, ground and first floor plans, and visualisations of the pool terraces, the beachfront from the air and the shopping arcade." },
     { id: "woxx-avm", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Woxx AVM", alt: "Shopping Centre · İkon Proje", yil: "",
       tur: "Commercial / Retail", konum: "", durum: "", etiketler: ["Retail", "Render"],
       galeri: [
@@ -321,10 +397,13 @@ window.PORTFOLYO = {
     { id: "imece-ofis", kat: "ic", gorev: "Draft interior model and renders", baslik: "İmece Office", alt: "Office Interior · İkon Proje", yil: "",
       tur: "Interior / Office", konum: "", durum: "Realised", etiketler: ["Interior", "Office", "Render"],
       galeri: [
+        ["img/galeri/imece-ofis/1.webp", "Floor plan"],
         ["img/galeri/imece-ofis/2.webp", "Reception"],
-        ["img/galeri/imece-ofis/3.webp", "Lounge"],
-        ["img/galeri/imece-ofis/4.webp", "Meeting area"],
-        ["img/galeri/imece-ofis/5.webp", "Reception"]
+        ["img/galeri/imece-ofis/3.webp", "Reception"],
+        ["img/galeri/imece-ofis/4.webp", "Waiting lounge"],
+        ["img/galeri/imece-ofis/5.webp", "Lounge"],
+        ["img/galeri/imece-ofis/6.webp", "Meeting rooms"],
+        ["img/galeri/imece-ofis/7.webp", "Entrance"]
       ],
       aciklama: "Interior design for an office: reception, waiting lounge and meeting areas. I prepared the draft interior model and the renders, and the office was built one-to-one as visualised." }
   ],
