@@ -178,8 +178,9 @@
   $("s-sayi").textContent = n + " " + t("belge", "certificates");
 
   /* --- Yazılımlar --- */
+  /* Sadece yazılım adları (etiket olarak); eski [ad, seviye, %] biçimi de okunur */
   $("soft").innerHTML = D.yazilimlar.map(function (y) {
-    return '<li><div class="row">' + esc(y[0]) + "<span>" + esc(y[1]) + '</span></div><div class="bar"><i style="width:' + (+y[2] || 0) + '%"></i></div></li>';
+    return "<li>" + esc(Array.isArray(y) ? y[0] : y) + "</li>";
   }).join("");
 
   /* --- İletişim --- */

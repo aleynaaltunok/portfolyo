@@ -167,6 +167,9 @@ header.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 .mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
 /* Yazılımlar */
+.soft-pills { gap: 10px; }
+.soft-pills li { font-size: 1rem; font-weight: 600; padding: 10px 18px; background: var(--paper); }
+.sec:not(.alt) .soft-pills li { background: var(--paper); }
 .soft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; list-style: none; margin: 0; padding: 0; }
 .soft li { min-width: 0; }
 .soft .row { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }

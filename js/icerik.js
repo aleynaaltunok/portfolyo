@@ -33,7 +33,7 @@ window.PORTFOLYO = {
     "I completed METU's 60-hour Building Information Modelling (BIM) Specialist programme."
   ],
 
-  diller: ["Turkish · Native", "English · C1"],
+  diller: ["Turkish · Native", "English · B2"],
 
   deneyim: [
     { tarih: "Mar 2023 – Present", guncel: true, rol: "Architect", yer: "İkon Proje · Kayseri",
@@ -338,11 +338,8 @@ window.PORTFOLYO = {
     ]
   },
 
-  /* [ad, seviye yazısı, yüzde] */
-  yazilimlar: [
-    ["Revit", "Advanced", 85], ["AutoCAD", "Advanced", 90], ["Adobe (Ps, Ai, Id)", "Advanced", 90], ["SketchUp", "Good", 70],
-    ["Lumion", "Good", 60], ["V-Ray", "Good", 60], ["Word", "Good", 60], ["Navisworks", "Intermediate", 40]
-  ],
+  /* Yazılımlar: sadece ad, seviye yazılmaz. Sıra sitede aynen kullanılır. */
+  yazilimlar: ["Revit", "AutoCAD", "SketchUp", "Rhino", "D5 Render", "Lumion", "V-Ray", "Navisworks", "Adobe (Ps, Ai, Id)", "Affinity", "Word"],
 
   iletisim: {
     baslik: "", /* boş bırakılırsa başlık görünmez */
@@ -358,7 +355,7 @@ window.PORTFOLYO = {
     menu: { hakkimda: "About", sertifikalar: "Certificates", projeler: "Projects", iletisim: "Contact", tema: "Theme" },
     projeleri_gor: "View projects", iletisime_gec: "Get in touch",
     bolum: { hakkimda: "About", sertifikalar: "Certificates", yazilimlar: "Software", projeler: "Selected works" },
-    yazilim_not: "Proficiency",
+    yazilim_not: "",
     etiket: { dil: "Languages", deneyim: "Experience", egitim: "Education" },
     hepsi: "All", filtre: "Filter projects", proje: "projects", tek_proje: "project", belge: "certificates",
     detay: "View details", kapat: "Close ✕", onceki_proje: "← Previous project", sonraki_proje: "Next project →",
