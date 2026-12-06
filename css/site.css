@@ -99,6 +99,7 @@ header.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 .card .sub { color: var(--accent); font-weight: 600; font-size: .9rem; margin-top: -6px; }
 .card .year { font: 400 .8rem/1 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .card .desc-print { display: none; }
+.print-gal { display: none; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tags span { font: 500 .72rem/1 var(--f-mono); padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
 
@@ -235,11 +236,16 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .sec, .sec.alt { border: 0; background: none; }
   #projeler { break-before: page; }
   .sec-head { margin-bottom: 16px; }
-  /* Projeler: her biri tam genişlik, açıklamasıyla, sayfa ortasında bölünmeden */
+  /* Projeler: her proje tek sayfa — üstte büyük kapak, altında künye, en altta galeri ızgarası */
   .grid { display: block; }
-  .card { break-inside: avoid; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); gap: 8px; }
+  .card { height: 250mm; overflow: hidden; break-inside: avoid; padding: 0; margin: 0; gap: 7px; }
+  .card + .card { break-before: page; }
   .card.no-pdf { display: none; }
-  .thumb { aspect-ratio: 16 / 7.5; box-shadow: none !important; }
+  .thumb { flex: 0 0 auto; aspect-ratio: auto; height: 96mm; box-shadow: none !important; border-radius: 8px; }
+  .card .meta, .card .sub, .card .info-print, .card .desc-print, .card .tags { flex: 0 0 auto; }
+  .print-gal { display: grid; flex: 1 1 0; min-height: 0; margin-top: 4px; gap: 2.5mm;
+    grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr)); grid-template-rows: repeat(var(--r, 1), minmax(0, 1fr)); }
+  .print-gal img { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #f3f6fb; border-radius: 4px; display: block; }
   .about { grid-template-columns: 1fr 1fr; gap: 32px; }
   .certs { display: block; } .certs > * { margin-bottom: 16px; }
   .cert.feature .doc { max-width: 50%; }

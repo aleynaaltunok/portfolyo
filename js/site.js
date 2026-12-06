@@ -55,6 +55,20 @@
       return '<button type="button" data-f="' + esc(k) + '" aria-pressed="false">' + esc(D.kategoriler[k]) + "</button>";
     }).join("");
 
+  /* PDF için: projenin galeri görselleri, künyenin altında ızgara halinde (ekranda gizli) */
+  function printGal(p) {
+    var g = (p.galeri || []).map(function (x) { return Array.isArray(x) ? x[0] : x; });
+    if (!g.length) return "";
+    var n = g.length, c = n <= 2 ? n : n <= 6 ? 3 : n <= 12 ? 4 : 5, r = Math.ceil(n / c);
+    return '<div class="print-gal" style="--c:' + c + ";--r:" + r + '">' + g.map(function (src) {
+      return '<img src="' + esc(kucuk(src)) + '" data-full="' + esc(src) + '" alt="" loading="lazy">';
+    }).join("") + "</div>";
+  }
+  /* Küçük önizleme (-k) yoksa büyük görsele dön */
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.dataset.full && t.getAttribute("src") !== t.dataset.full) t.src = t.dataset.full;
+  }, true);
   function render(f) {
     aktif = f;
     shown = P.filter(function (p) { return f === "hepsi" || p.kat === f; });
@@ -67,6 +81,7 @@
         '<div class="info-print"><span>' + esc(p.tur) + "</span><span>" + esc(p.konum) + "</span><span>" + esc(p.durum) + "</span></div>" +
         '<p class="desc-print">' + esc(p.aciklama) + (p.gorev ? '<br><b>' + esc(t("meta.gorev", "My role")) + ':</b> ' + esc(p.gorev) : "") + "</p>" +
         '<div class="tags">' + p.etiketler.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
+        printGal(p) +
         "</button>";
     }).join("");
     filters.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
