@@ -167,7 +167,7 @@ window.PORTFOLYO = {
       ],
       aciklama: "For GAD, I produced coloured, furnished plan visualisations of the basement and ground floors of a villa in Bitez, Bodrum, complete with room schedules and area calculations." },
     /* --- 6 Aralık 2026: PROJELER klasöründen eklenenler. "gorev": projedeki görevim (pencerede "My role" olarak görünür) --- */
-    { id: "gulvadi", kat: "mesleki", gorev: "Interior design, modelling, renders and presentation of the shopping mall interior", baslik: "Gülvadi Isparta", alt: "Shopping Mall at the Isparta Terminal · İkon Proje", yil: "",
+    { id: "gulvadi", kat: "mesleki", gorev: "Interior design, modelling, renders and presentation of the shopping mall interior", baslik: "Gülvadi Isparta", alt: "Shopping Mall at the Isparta Terminal · İkon Proje", yil: "2026",
       tur: "Commercial / Shopping mall", konum: "Isparta", durum: "", etiketler: ["Shopping mall", "Interior design", "Render"],
       galeri: [
         ["img/galeri/gulvadi/1.webp", "Tower and terminal"],
