@@ -229,8 +229,8 @@ window.PORTFOLYO = {
         ["img/galeri/akyuzler/28.webp", "Concept sketch"]
       ],
       aciklama: "A mixed-use development in Yozgat with residential towers above a two-storey retail podium of shops and cafés, landscaped podium terraces, courtyards and a playground. I developed the draft floor plans (basement, ground, first floor and roof) and produced the model and renders, from street-level and aerial views to the plaza, the covered entrances and the podium gardens." },
-    { id: "kusadasi", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Kuşadası", alt: "Terraced Building with Sea View · İkon Proje", yil: "2026",
-      tur: "Residential / Terraced block", konum: "Kuşadası, Aydın", durum: "", etiketler: ["Terraced massing", "Sea view", "Render"],
+    { id: "kusadasi", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Kuşadası Hotel", alt: "Hotel with Sea View · İkon Proje", yil: "2026",
+      tur: "Hospitality / Hotel", konum: "Kuşadası, Aydın", durum: "", etiketler: ["Hotel", "Sea view", "Render"],
       galeri: [
         ["img/galeri/kusadasi/1.webp", "Aerial view"],
         ["img/galeri/kusadasi/2.webp", "Aerial view"],
@@ -249,7 +249,7 @@ window.PORTFOLYO = {
         ["img/galeri/kusadasi/15.webp", "Fifth floor plan"],
         ["img/galeri/kusadasi/16.webp", "Concept sketch"]
       ],
-      aciklama: "A terraced building stepping down a sloping site in Kuşadası, with curved white balcony bands, a courtyard pool and sea-view terraces. The presentation includes aerial and street-level renders and floor plans from the two basement levels up to the fifth floor." },
+      aciklama: "A terraced hotel stepping down a sloping site in Kuşadası, with curved white balcony bands, a courtyard pool and sea-view terraces. The presentation includes aerial and street-level renders and floor plans from the two basement levels up to the fifth floor." },
     { id: "buyukkilic", kat: "mesleki", gorev: "Site model, base (massing) and façade modelling, and the presentation and revision process, as part of the project team", baslik: "Büyükkılıç Primary School Conference Hall", alt: "Conference Hall · İkon Proje", yil: "2026",
       tur: "Educational / Conference hall", konum: "Kayseri", durum: "", etiketler: ["Education", "Conference hall", "Render"],
       galeri: [
