@@ -219,12 +219,13 @@
       (o.belge_no ? '<span class="code">' + esc(t("belge_no", "Certificate no")) + ': ' + esc(o.belge_no) + "</span>" : "") +
       (o.dogrula ? '<a class="verify" href="' + esc(o.dogrula) + '" target="_blank" rel="noopener">' + esc(t("dogrula", "Verify ↗")) + '</a>' : "") + "</article>";
   }
-  if (S.dil) {
-    var d = S.dil; n++;
+  /* dil: tek nesne ya da dizi olabilir (PTE, IELTS…) */
+  (Array.isArray(S.dil) ? S.dil : S.dil ? [S.dil] : []).forEach(function (d) {
+    n++;
     html += '<article class="cert"><span class="issuer">' + esc(d.veren) + "</span><h3>" + esc(d.baslik) + '</h3><div class="overall"><b>' + esc(d.genel) +
       "</b><span>" + esc(d.not) + '</span></div><div class="scores">' +
       d.puanlar.map(function (s) { return "<div><b>" + esc(s[1]) + "</b><span>" + esc(s[0]) + "</span></div>"; }).join("") + "</div></article>";
-  }
+  });
   if (S.diger && S.diger.length) {
     n += S.diger.length;
     var tamKart = S.diger.filter(function (c) { return c.gorsel; }), kucukKart = S.diger.filter(function (c) { return !c.gorsel; });

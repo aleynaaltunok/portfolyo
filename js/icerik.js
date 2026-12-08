@@ -23,7 +23,7 @@ window.PORTFOLYO = {
       ["Age", "{yas}"],
       ["Projects", "{proje} selected works"],
       ["Certificate", "METU BIM Specialist"],
-      ["English", "PTE Academic 53"]
+      ["English", "PTE Academic 53 · IELTS 5.5"]
     ]
   },
 
@@ -545,11 +545,15 @@ window.PORTFOLYO = {
       belge_no: "ODT.UEB.S2300037.359",
       dogrula: "https://sem.metu.edu.tr/sertifika-sorgulama.html"
     },
-    dil: {
+    dil: [{
       veren: "Pearson", baslik: "PTE Academic", genel: 53,
       not: "Overall score · Test date: 6 July 2025 · Valid until: 6 July 2027",
       puanlar: [["Listening", 50], ["Reading", 56], ["Speaking", 71], ["Writing", 45]]
-    },
+    }, {
+      veren: "IELTS", baslik: "IELTS", genel: "5.5",
+      not: "Overall band score",
+      puanlar: [["Listening", "5"], ["Reading", "5.5"], ["Speaking", "5.5"], ["Writing", "6"]]
+    }],
     diger: [
       { veren: "Autodesk Authorized Training Center · METU MATPUM", baslik: "Building Information Modelling — Navisworks Manage 2024",
         not: "Certificate of completion · 24 January 2024 · 17–24 hours", gorsel: "img/autodesk-navisworks.webp",
