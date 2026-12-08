@@ -102,7 +102,7 @@
   }, true);
   function render(f) {
     aktif = f;
-    shown = P.filter(function (p) { return f === "hepsi" || p.kat === f; });
+    shown = P.filter(function (p) { return f === "hepsi" || p.kat === f || (p.ek_kat || []).indexOf(f) >= 0; });
     $("grid").innerHTML = shown.map(function (p, i) {
       var no = String(P.indexOf(p) + 1).padStart(2, "0");
       return '<button class="card' + (p.pdf === false ? " no-pdf" : "") + '" type="button" data-i="' + i + '">' +
