@@ -36,6 +36,9 @@ await page.evaluate(async () => {
   }));
 });
 
+// Alt bilgiye site adresi (icerik.js → iletisim.site)
+const site = await page.evaluate(() => (window.PORTFOLYO.iletisim.site || {}).yazi || "");
+
 await page.pdf({
   path: cikti,
   format: "A4",
@@ -43,7 +46,7 @@ await page.pdf({
   preferCSSPageSize: true,
   displayHeaderFooter: true,
   headerTemplate: "<span></span>",
-  footerTemplate: '<div style="width:100%;font:8px monospace;color:#8892a6;padding:0 14mm;display:flex;justify-content:space-between"><span class="title"></span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
+  footerTemplate: `<div style="width:100%;font:8px monospace;color:#8892a6;padding:0 14mm;display:flex;justify-content:space-between"><span><span class="title"></span>${site ? " · " + site : ""}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`
 });
 await browser.close();
 console.log("PDF hazır:", cikti);

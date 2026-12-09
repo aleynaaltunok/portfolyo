@@ -575,6 +575,7 @@ window.PORTFOLYO = {
     eposta: "arch.aleynaaltunok@gmail.com",
     telefon: "+90 505 125 34 34",
     linkedin: { adres: "https://www.linkedin.com/in/aleynaaltunok-bb0908249/", yazi: "linkedin.com/in/aleynaaltunok" },
+    site: { adres: "https://aleynaaltunok.github.io/portfolyo/", yazi: "aleynaaltunok.github.io/portfolyo" },
     konum: "Istanbul · Kayseri, Türkiye"
   },
 
@@ -582,6 +583,7 @@ window.PORTFOLYO = {
   arayuz: {
     dil: "en",
     menu: { hakkimda: "About", sertifikalar: "Certificates", projeler: "Projects", iletisim: "Contact", tema: "Theme" },
+    online_portfolyo: "Online portfolio — scan or click to view every project and image",
     projeleri_gor: "View projects", iletisime_gec: "Get in touch",
     bolum: { hakkimda: "About", sertifikalar: "Certificates", yazilimlar: "Software", projeler: "Selected works" },
     yazilim_not: "",
@@ -592,6 +594,6 @@ window.PORTFOLYO = {
     gruplar: { render: "Renders", gorsel: "Visuals", vaziyet: "Site plan", plan: "Plans", analiz: "Analysis", konsept: "Concept graphics" },
     meta: { tur: "Type", yil: "Year", konum: "Location", durum: "Status", gorev: "My role" },
     belge_no: "Certificate no", dogrula: "Verify certificate ↗",
-    iletisim: { eposta: "Email", telefon: "Phone", linkedin: "LinkedIn", konum: "Location", kopyala: "Copy", kopyalandi: "Copied" }
+    iletisim: { eposta: "Email", telefon: "Phone", linkedin: "LinkedIn", site: "Website", konum: "Location", kopyala: "Copy", kopyalandi: "Copied" }
   }
 };

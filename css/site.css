@@ -235,6 +235,7 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
 
 /* ================= PDF / YAZDIRMA ================= */
 @page { size: A4; margin: 14mm 14mm 16mm; }
+.print-site { display: none; }
 @media print {
   :root, :root[data-theme="dark"] {
     --bg: #ffffff; --paper: #ffffff; --ink: #0b1426; --muted: #55627a; --line: #dbe3f0; --accent: #0a5cff; --accent-ink: #fff;
@@ -247,6 +248,10 @@ footer { font: 400 .78rem/1 var(--f-mono); opacity: .6; }
   .hero { background: none; }
   .hero > .wrap { padding-top: 0; grid-template-columns: 1.4fr .6fr; }
   .hero-text { padding-bottom: 24px; }
+  .print-site { display: inline-flex; align-items: center; gap: 14px; margin-top: 4px; padding: 10px 16px 10px 10px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); }
+  .print-site img { width: 26mm; height: 26mm; display: block; }
+  .print-site small { display: block; font: 500 .8rem/1.35 var(--f-mono); color: var(--muted); margin-bottom: 4px; max-width: 34ch; }
+  .print-site b { font: 700 1.25rem/1.2 var(--f-display); color: var(--accent); }
   .portrait { min-height: 0; }
   .portrait img { max-width: 200px; }
   .portrait::before { width: 175px; }

@@ -263,6 +263,12 @@
   if (C.eposta) L.push('<div><span class="k">' + esc(t("iletisim.eposta", "Email")) + '</span><a class="v" id="c-mail" href="mailto:' + esc(C.eposta) + '">' + esc(C.eposta) + '</a><button type="button" data-copy="c-mail">' + esc(t("iletisim.kopyala", "Copy")) + '</button></div>');
   if (C.telefon) L.push('<div><span class="k">' + esc(t("iletisim.telefon", "Phone")) + '</span><a class="v" id="c-tel" href="tel:' + esc(C.telefon.replace(/\s/g, "")) + '">' + esc(C.telefon) + '</a><button type="button" data-copy="c-tel">' + esc(t("iletisim.kopyala", "Copy")) + '</button></div>');
   if (C.linkedin) L.push('<div><span class="k">' + esc(t("iletisim.linkedin", "LinkedIn")) + '</span><a class="v" href="' + esc(C.linkedin.adres) + '" target="_blank" rel="noopener">' + esc(C.linkedin.yazi) + "</a></div>");
+  if (C.site) L.push('<div><span class="k">' + esc(t("iletisim.site", "Website")) + '</span><a class="v" href="' + esc(C.site.adres) + '" target="_blank" rel="noopener">' + esc(C.site.yazi) + "</a></div>");
+  /* PDF kapağı: site bağlantısı ve QR kodu (yalnızca baskıda görünür) */
+  if (C.site && $("h-site")) {
+    $("h-site").href = C.site.adres;
+    $("h-site").innerHTML = '<img src="img/qr-site.svg" alt="" width="90" height="90"><span><small>' + esc(t("online_portfolyo", "Online portfolio")) + "</small><b>" + esc(C.site.yazi) + "</b></span>";
+  }
   if (C.konum) L.push('<div><span class="k">' + esc(t("iletisim.konum", "Location")) + '</span><span class="v">' + esc(C.konum) + "</span></div>");
   $("links").innerHTML = L.join("");
   $("c-alt").textContent = "© " + new Date().getFullYear() + " " + K.ad;
